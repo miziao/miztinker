@@ -1,9 +1,19 @@
 {
   "type": "tconstruct:material",
   "ingredient": {
-  "item":"thelegendofthebraveii:skeleton_kings_bone"
+    "item": "thelegendofthebraveii:skeleton_kings_bone"
   },
   "value": 1,
   "needed": 1,
-  "material": "miztinker:skeleton_kings_bone"
+  "material": "miztinker:skeleton_kings_bone",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "thelegendofthebraveii"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "thelegendofthebraveii:skeleton_kings_bone"
+    }
+  ]
 }

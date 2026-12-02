@@ -1,6 +1,25 @@
 {
-    "craftable": true,
-    "tier": 3,
-    "sortOrder": 1,
-    "hidden": false
+  "condition": {
+    "type": "forge:and",
+    "values": [
+      {
+        "type": "forge:not",
+        "value": {
+          "type": "forge:tag_empty",
+          "tag": "miztinker:teeth"
+        }
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "type": "forge:tag_empty",
+          "tag": "forge:ingots/steel"
+        }
+      }
+    ]
+  },
+  "craftable": true,
+  "tier": 3,
+  "sortOrder": 1,
+  "hidden": false
 }

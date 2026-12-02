@@ -1,0 +1,25 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "miztinker:slot_machine"
+  },
+  "value": 1,
+  "needed": 1,
+  "material": "miztinker:slot_machine",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "tconstruct:anvil_metal"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:glass_panes"
+      }
+    }
+  ]
+}

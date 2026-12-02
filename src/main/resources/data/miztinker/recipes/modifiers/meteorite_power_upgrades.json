@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": false,
+  "inputs": [
+    { "item": "miztinker:meteorite_core" },
+    { "item": "tconstruct:sky_slime" }
+  ],
+  "result": "miztinker:meteorite_power_upgrades",
+  "tools": {
+    "tag": "tconstruct:modifiable"
+  }
+}

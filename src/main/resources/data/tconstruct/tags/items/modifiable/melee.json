@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "#tconstruct:modifiable/melee/weapon",
+    "#tconstruct:modifiable/melee/sword",
+    "#tconstruct:modifiable/melee/primary",
+    "miztinker:lollipop",
+    "miztinker:tinker_loli_pickaxe",
+    "miztinker:old_sword",
+    "miztinker:moms_knife",
+    "miztinker:broom",
+    "miztinker:murasama"
+  ]
+}

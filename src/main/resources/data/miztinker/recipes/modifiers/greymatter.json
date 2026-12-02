@@ -3,19 +3,19 @@
   "allow_crystal": true,
   "inputs": [
     {
-      "item": "jerotesvillage:refine_meror_metal_ingot"
+      "item": "tconstruct:cheese_block"
     },
     {
       "item": "minecraft:clock"
     },
     {
-      "item": "jerotesvillage:refine_meror_metal_ingot"
+      "item": "tcondiadema:neural_sensors"
     },
     {
       "item": "miztinker:soul_essence"
     },
     {
-      "item": "goety:philosophers_stone"
+      "item": "miztinker:meteorite_core"
     }
   ],
   "level": 1,
@@ -24,6 +24,6 @@
     "abilities": 1
   },
   "tools": {
-    "tag": "tconstruct:modifiable/armor/helmets"
+    "item": "miztinker:tinker_watch"
   }
 }

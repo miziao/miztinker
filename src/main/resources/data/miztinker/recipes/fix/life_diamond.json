@@ -1,9 +1,32 @@
 {
   "type": "tconstruct:material",
   "ingredient": {
-  "item":"miztinker:life_diamond"
+    "item": "miztinker:life_diamond"
   },
   "value": 1,
   "needed": 1,
-  "material": "miztinker:life_diamond"
+  "material": "miztinker:life_diamond",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/diamond"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:crops/carrot"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:crops/potato"
+      }
+    }
+  ]
 }

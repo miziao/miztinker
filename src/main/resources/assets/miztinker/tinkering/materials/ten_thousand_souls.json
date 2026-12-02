@@ -9,19 +9,11 @@
       "tconstruct:maille","tconstruct:armor_maille","tconstruct:limb","tconstruct:grip"
     ],
     "transformer": {
-      "type": "tconstruct:recolor_sprite",
-      "color_mapping": {
-        "type": "tconstruct:grey_to_color",
-        "palette": [
-          {"grey": 0,   "color": "FF1A0D0B"},   
-          {"grey": 63,  "color": "FF422A1F"},  
-          {"grey": 102, "color": "FF6B4932"},   
-          {"grey": 140, "color": "FF8B6145"},   
-          {"grey": 178, "color": "FF9C7A6B"},  
-          {"grey": 216, "color": "FFAAA5BF"},  
-          {"grey": 255, "color": "FFD3D0E8"}    
-        ]
-      }
+      "type": "tconstruct:grey_to_sprite",
+      "palette": [
+        { "grey": 0, "color": "FF000000" },
+        { "grey": 102, "path": "miztinker:hover/ten_thousand_souls" }
+      ]
     }
   }
 }

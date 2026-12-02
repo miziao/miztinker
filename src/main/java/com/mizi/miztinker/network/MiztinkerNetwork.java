@@ -77,6 +77,71 @@ public class MiztinkerNetwork {
                 .consumerMainThread(ColorSyncPacket::handle)
                 .add();
 
+        INSTANCE.messageBuilder(UltramanAnimationPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(UltramanAnimationPacket::new)
+                .encoder(UltramanAnimationPacket::encode)
+                .consumerMainThread(UltramanAnimationPacket::handle)
+                .add();
+
+        INSTANCE.messageBuilder(FutureDiaryDodgePacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(FutureDiaryDodgePacket::new)
+                .encoder(FutureDiaryDodgePacket::encode)
+                .consumerMainThread(FutureDiaryDodgePacket::handle)
+                .add();
+
+        INSTANCE.messageBuilder(GhostfreakStatePacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(GhostfreakStatePacket::new)
+                .encoder(GhostfreakStatePacket::encode)
+                .consumerMainThread(GhostfreakStatePacket::handle)
+                .add();
+
+        INSTANCE.messageBuilder(LaserBeamPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(LaserBeamPacket::new)
+                .encoder(LaserBeamPacket::encode)
+                .consumerMainThread(LaserBeamPacket::handle)
+                .add();
+
+        INSTANCE.messageBuilder(ToolMusicRequestPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
+                .decoder(ToolMusicRequestPacket::new)
+                .encoder(ToolMusicRequestPacket::encode)
+                .consumerMainThread(ToolMusicRequestPacket::handle)
+                .add();
+
+        INSTANCE.messageBuilder(ToolMusicPlaybackPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(ToolMusicPlaybackPacket::new)
+                .encoder(ToolMusicPlaybackPacket::encode)
+                .consumerMainThread(ToolMusicPlaybackPacket::handle)
+                .add();
+
+        INSTANCE.messageBuilder(UpchuckActionPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
+                .decoder(UpchuckActionPacket::new).encoder(UpchuckActionPacket::encode)
+                .consumerMainThread(UpchuckActionPacket::handle).add();
+        INSTANCE.messageBuilder(UpchuckStatePacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(UpchuckStatePacket::new).encoder(UpchuckStatePacket::encode)
+                .consumerMainThread(UpchuckStatePacket::handle).add();
+        INSTANCE.messageBuilder(UpchuckBlockPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(UpchuckBlockPacket::new).encoder(UpchuckBlockPacket::encode)
+                .consumerMainThread(UpchuckBlockPacket::handle).add();
+        INSTANCE.messageBuilder(UpchuckVomitPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(UpchuckVomitPacket::new).encoder(UpchuckVomitPacket::encode)
+                .consumerMainThread(UpchuckVomitPacket::handle).add();
+
+        INSTANCE.messageBuilder(WatchTransformationPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
+                .decoder(WatchTransformationPacket::new).encoder(WatchTransformationPacket::encode)
+                .consumerMainThread(WatchTransformationPacket::handle).add();
+
+        INSTANCE.messageBuilder(WatchTransformationAnimationPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(WatchTransformationAnimationPacket::new).encoder(WatchTransformationAnimationPacket::encode)
+                .consumerMainThread(WatchTransformationAnimationPacket::handle).add();
+
+        INSTANCE.messageBuilder(EnchantmentBookPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
+                .decoder(EnchantmentBookPacket::new).encoder(EnchantmentBookPacket::encode)
+                .consumerMainThread(EnchantmentBookPacket::handle).add();
+
+        INSTANCE.messageBuilder(UpchuckEntityPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(UpchuckEntityPacket::new).encoder(UpchuckEntityPacket::encode)
+                .consumerMainThread(UpchuckEntityPacket::handle).add();
+
 
     }
 

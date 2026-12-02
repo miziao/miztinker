@@ -1,9 +1,25 @@
 {
   "type": "tconstruct:material",
   "ingredient": {
-  "item":"miztinker:nether_reactor"
+    "item": "miztinker:nether_reactor"
   },
   "value": 1,
   "needed": 1,
-  "material": "miztinker:nether_reactor"
+  "material": "miztinker:nether_reactor",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/iron"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/diamond"
+      }
+    }
+  ]
 }

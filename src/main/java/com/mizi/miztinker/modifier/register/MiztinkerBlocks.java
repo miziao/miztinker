@@ -23,6 +23,13 @@ public class MiztinkerBlocks {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, "miztinker");
 
+    public static final RegistryObject<Block> METEORITE_CORE = BLOCKS.register("meteorite_core",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLACK)
+                    .strength(3.0F, 6.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.STONE)));
+
     public static final RegistryObject<Block> NETHER_REACTOR = BLOCKS.register(
             "nether_reactor",
             Nether_Reactor::new

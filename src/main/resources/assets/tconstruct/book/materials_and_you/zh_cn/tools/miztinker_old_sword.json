@@ -1,0 +1,17 @@
+{
+  "tool": "miztinker:old_sword",
+  "text": [
+    {
+      "text": "$(item.miztinker.old_sword.description)$"
+    }
+  ],
+  "properties": [
+    "+3 攻击力",
+    "无限攻速",
+    "110% 耐久系数",
+    "50% 挖掘速度系数",
+    "1 能力槽",
+    "3 升级槽",
+    "自带 $(modifier.miztinker.blockingdamage)$"
+  ]
+}

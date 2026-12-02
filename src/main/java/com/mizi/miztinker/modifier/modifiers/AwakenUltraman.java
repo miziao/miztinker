@@ -1,10 +1,16 @@
 package com.mizi.miztinker.modifier.modifiers;
 
 import com.mizi.miztinker.modifier.register.MiztinkerModifiers;
-import net.minecraft.core.particles.ParticleTypes;
+import com.mizi.miztinker.modifier.hook.FlightModifierHook;
+import com.mizi.miztinker.modifier.hook.MiztinkerHooks;
+import com.mizi.miztinker.network.MiztinkerNetwork;
+import com.mizi.miztinker.network.packets.UltramanAnimationPacket;
+import com.mizi.miztinker.util.LaserBeamStyle;
+import com.mizi.miztinker.util.LaserBeams;
+import com.mizi.miztinker.util.UltramanCharge;
+import com.mizi.miztinker.util.TransformationScaleState;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -17,65 +23,53 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.NotNull;
+import net.minecraftforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 import slimeknights.mantle.client.TooltipKey;
+import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.build.ValidateModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.display.RequirementsModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.armor.EquipmentChangeModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.KeybindInteractModifierHook;
 import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
-import slimeknights.tconstruct.library.tools.context.EquipmentChangeContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
-import virtuoel.pehkui.api.ScaleData;
+import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 import virtuoel.pehkui.api.ScaleTypes;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
 import java.util.UUID;
 
 import static com.mizi.miztinker.modifier.modifiers.base.ForceHurtUtil.forceHurt;
 
-public class AwakenUltraman extends NoLevelsModifier implements
-        EquipmentChangeModifierHook,
-        RequirementsModifierHook,
-        ValidateModifierHook,
-        InventoryTickModifierHook,
-        KeybindInteractModifierHook {
-
-    private static final int MAX_CHARGE_TICKS = 160;  // 8 秒
-    private static final float MAX_SCALE = 7.0f;
-    private static final int BEAM_DAMAGE = 35;
-
-    private static final ResourceLocation CHARGE_KEY = ResourceLocation.fromNamespaceAndPath("miztinker", "ultraman_charge");
-    private static final ResourceLocation GIANT_KEY = ResourceLocation.fromNamespaceAndPath("miztinker", "ultraman_giant");
-
+public class AwakenUltraman extends NoLevelsModifier implements RequirementsModifierHook,
+        ValidateModifierHook, KeybindInteractModifierHook {
+    private static final String GIANT = "miztinker:ultraman_giant";
+    private static final String CHARGE = "miztinker:ultraman_charge";
+    private static final String CHARGE_START = "miztinker:ultraman_charge_start";
+    private static final String GIANT_MAX_HEALTH = "miztinker:ultraman_max_health";
+    private static final String LAST_TOGGLE = "miztinker:ultraman_last_toggle";
     private static final UUID HEALTH_UUID = UUID.fromString("12345678-1234-1234-1234-123456789abc");
+    private static final int BEAM_DAMAGE = 35;
+    private static final double BEAM_LENGTH = 120.0D;
+    // The Next's Evol-Ray: an intense blue-white core with cyan and violet energy around it.
+    private static final LaserBeamStyle[] BEAM_LAYERS = {
+            new LaserBeamStyle(0x8D8BFF, 0.7F, 0.5F, 4),
+            new LaserBeamStyle(0x87DDFF, 0.9F, 0.38F, 4),
+            new LaserBeamStyle(0xF5FDFF, 1, 0.26F, 5)
+    };
 
     @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.INVENTORY_TICK);
-        hookBuilder.addHook(this, ModifierHooks.EQUIPMENT_CHANGE);
-        hookBuilder.addHook(this, ModifierHooks.ARMOR_INTERACT);
-        hookBuilder.addHook(this, ModifierHooks.REQUIREMENTS);
-        hookBuilder.addHook(this, ModifierHooks.VALIDATE);
+    protected void registerHooks(ModuleHookMap.Builder builder) {
+        builder.addHook(this, ModifierHooks.ARMOR_INTERACT, ModifierHooks.REQUIREMENTS, ModifierHooks.VALIDATE);
+        builder.addHook(FlightModifierHook.ARMOR, MiztinkerHooks.FLIGHT);
     }
 
     @Override
     public @Nullable Component validate(IToolStackView tool, ModifierEntry entry) {
-        if (tool.getModifierLevel(MiztinkerModifiers.ULTRAMAN.getId()) > 0)
-            return null;
-        return requirementsError(entry);
+        return tool.getModifierLevel(MiztinkerModifiers.ULTRAMAN.getId()) > 0 ? null : requirementsError(entry);
     }
 
     @Override
@@ -83,188 +77,193 @@ public class AwakenUltraman extends NoLevelsModifier implements
         return Component.translatable("modifier.miztinker.awakenultraman.requirements");
     }
 
-    /* ===== 变身 / 取消（通过盔甲交互键触发） ===== */
     @Override
-    public boolean startInteract(IToolStackView tool, ModifierEntry modifier, Player player, EquipmentSlot slot, TooltipKey key) {
-        CompoundTag data = player.getPersistentData();
-        boolean isGiant = data.getBoolean(GIANT_KEY.toString());
+    public boolean startInteract(IToolStackView tool, ModifierEntry modifier, Player player,
+                                 EquipmentSlot slot, TooltipKey key) {
+        if (!slot.isArmor() || tool.isBroken()) return false;
+        if (!(player instanceof ServerPlayer serverPlayer)) return true;
+        if (!player.isAlive() || player.isSpectator()) return false;
 
-        if (!isGiant) {
-            toggleScale(player);
-        } else {
-            resetScaleAndHealth(player);
-            data.putInt(CHARGE_KEY.toString(), 0);
-        }
+        CompoundTag tag = player.getPersistentData();
+        long now = player.level().getGameTime();
+        // A single armor interaction can visit more than one piece of armor.
+        if (tag.contains(LAST_TOGGLE) && tag.getLong(LAST_TOGGLE) == now) return true;
+        tag.putLong(LAST_TOGGLE, now);
+        if (tag.getBoolean(GIANT)) resetTransformation(serverPlayer);
+        else enterGiant(serverPlayer);
         return true;
     }
 
     @Override
     public void stopInteract(IToolStackView tool, ModifierEntry modifier, Player player, EquipmentSlot slot) {}
 
-    /* ===== Tick 逻辑（注意：只有当该工具在“正确槽位”时才会被调用） ===== */
-    @Override
-    public void onInventoryTick(IToolStackView tool, ModifierEntry modifier,
-                                Level level, LivingEntity living,
-                                int slot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
-
-        // 仅服务端玩家并且确实在“正确槽位”（即装备栏）才生效
-        if (!(living instanceof Player player)) return;
-        if (!isCorrectSlot || level.isClientSide()) return;
-
-        CompoundTag data = player.getPersistentData();
-
-        // 只有装备在盔甲栏位时才允许飞行（持续设置确保状态不会残留）
-        player.getAbilities().mayfly = true;
-        player.onUpdateAbilities();
-
-        boolean isGiant = data.getBoolean(GIANT_KEY.toString());
-        boolean isShift = player.isShiftKeyDown();
-
-        /* === 巨化 → 加上抗性 III === */
-        if (isGiant) {
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 10, 3, true, false, false));
-        }
-
-        /* === 蓄力光线 === */
-        if (isGiant && isShift) {
-            int ticks = data.getInt(CHARGE_KEY.toString()) + 1;
-            data.putInt(CHARGE_KEY.toString(), ticks);
-
-            // 显示剩余秒数（客户端提示）
-            player.displayClientMessage(Component.literal("§b蓄力中: " + Math.max(0, (MAX_CHARGE_TICKS - ticks) / 20) + "秒"), true);
-
-            // 蓄满发射（仅服务端真正发射）
-            if (ticks >= MAX_CHARGE_TICKS && level instanceof ServerLevel server)
-                shootBeam(server, player);
-
-        } else {
-            data.putInt(CHARGE_KEY.toString(), 0);
-        }
-    }
-
-    /* ===== 发射光线（服务端） ===== */
-    private void shootBeam(ServerLevel level, Player player) {
-        Vec3 start = player.getEyePosition();
-        Vec3 look = player.getLookAngle().normalize();
-
-        Set<LivingEntity> hitEntities = new HashSet<>();
-        int steps = 120;
-
-        level.playSound(null, player.blockPosition(), SoundEvents.BEACON_ACTIVATE,
-                SoundSource.PLAYERS, 1.0f, 1.0f);
-
-        for (int i = 0; i < steps; i++) {
-            Vec3 pos = start.add(look.scale(i * 0.5));
-
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.x, pos.y, pos.z, 10, 0.3, 0.3, 0.3, 0.05);
-            level.sendParticles(ParticleTypes.END_ROD, pos.x, pos.y, pos.z, 5, 0.2, 0.2, 0.2, 0.05);
-            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, pos.x, pos.y, pos.z, 7, 0.3, 0.3, 0.3, 0.5);
-
-            AABB box = new AABB(pos.subtract(1.5, 1.5, 1.5), pos.add(1.5, 1.5, 1.5));
-
-            List<LivingEntity> nearby = level.getEntitiesOfClass(
-                    LivingEntity.class, box,
-                    e -> e != player && e.isAlive() && !hitEntities.contains(e)
-            );
-
-            for (LivingEntity target : nearby) {
-                forceHurt(target, player.damageSources().generic(), BEAM_DAMAGE);
-                hitEntities.add(target);
+    public static boolean hasArmor(Player player) {
+        if (MiztinkerModifiers.AWAKEN_ULTRAMAN_STATIC_MODIFIER == null) return false;
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            if (!slot.isArmor()) continue;
+            var stack = player.getItemBySlot(slot);
+            if (!stack.is(TinkerTags.Items.MODIFIABLE)) continue;
+            ToolStack tool = ToolStack.from(stack);
+            if (!tool.isBroken() && tool.getModifierLevel(MiztinkerModifiers.AWAKEN_ULTRAMAN_STATIC_MODIFIER.getId()) > 0) {
+                return true;
             }
         }
+        return false;
     }
 
-    /* ===== 巨化开关 ===== */
-    private void toggleScale(Player player) {
+    /** Called once per player tick, regardless of the number of equipped modifiers. */
+    public static void tick(ServerPlayer player) {
         CompoundTag tag = player.getPersistentData();
-        boolean isGiant = tag.getBoolean(GIANT_KEY.toString());
-
-        ScaleData scale = ScaleTypes.BASE.getScaleData(player);
-        AttributeInstance health = player.getAttribute(Attributes.MAX_HEALTH);
-
-        if (!isGiant) {
-            // 放大
-            scale.setTargetScale(MAX_SCALE);
-
-            if (health != null && health.getModifier(HEALTH_UUID) != null) {
-                health.removeModifier(HEALTH_UUID);
-            }
-
-            if (health != null) {
-                health.addTransientModifier(new AttributeModifier(
-                        HEALTH_UUID, "Ultraman Health", 1000, AttributeModifier.Operation.ADDITION));
-            }
-
-            player.setHealth(player.getMaxHealth());
-            tag.putBoolean(GIANT_KEY.toString(), true);
-
-        } else {
-            resetScaleAndHealth(player);
+        if (!hasArmor(player) || !player.isAlive() || player.isSpectator()) {
+            resetTransformation(player);
+            return;
         }
-    }
-
-    /* ===== 恢复规模 / 血量（注意：这里要关闭 mayfly，防止残留） ===== */
-    private void resetScaleAndHealth(Player player) {
-        ScaleData scale = ScaleTypes.BASE.getScaleData(player);
-        scale.setTargetScale(1.0f);
-
-        AttributeInstance health = player.getAttribute(Attributes.MAX_HEALTH);
-        if (health != null && health.getModifier(HEALTH_UUID) != null) {
-            health.removeModifier(HEALTH_UUID);
-            if (player.getHealth() > player.getMaxHealth())
-                player.setHealth(player.getMaxHealth());
-        }
-
-        // 移除巨化标记
-        player.getPersistentData().remove(GIANT_KEY.toString());
-
-        // 重置飞行权限：恢复为不可飞（默认由 onEquip/onInventoryTick 控制）
-        // 如果玩家在创造/旁观则保持允许（但一般这里我们统一关闭然后由装备判定开启）
-        player.getAbilities().mayfly = false;
-        player.getAbilities().flying = false;
-        player.onUpdateAbilities();
-    }
-
-    /* ===== 装备栏事件（装备） ===== */
-    @Override
-    public void onEquip(@NotNull IToolStackView tool, @NotNull ModifierEntry entry, EquipmentChangeContext context) {
-        // 仅当装备在盔甲槽才赋予 mayfly（避免其它槽位误触发）
-        if (!(context.getEntity() instanceof ServerPlayer player)) return;
-
-        // 如果替换物仍然有该 modifier，则不关闭飞行
-        IToolStackView replacement = context.getReplacementTool();
-        if (replacement != null && replacement.getModifierLevel(this) > 0) {
+        if (!tag.getBoolean(GIANT)) {
+            resetTransformation(player);
             return;
         }
 
-        // 保护创意/旁观模式玩家
-        GameType gm = player.gameMode.getGameModeForPlayer();
-        if (gm == GameType.SPECTATOR || gm == GameType.CREATIVE) return;
+        // Repair older saves which used a transient health modifier.
+        AttributeInstance health = player.getAttribute(Attributes.MAX_HEALTH);
+        if (health != null && health.getModifier(HEALTH_UUID) == null) {
+            float previousMax = tag.contains(GIANT_MAX_HEALTH) ? tag.getFloat(GIANT_MAX_HEALTH) : player.getMaxHealth();
+            addHealthModifier(health);
+            player.setHealth(TransformationScaleState.rescaleHealth(player.getHealth(), previousMax, player.getMaxHealth()));
+        }
+        tag.putFloat(GIANT_MAX_HEALTH, player.getMaxHealth());
+        player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 10, 3, true, false, false));
 
-        player.getAbilities().mayfly = false;
-        player.getAbilities().flying = false;
+        if (!player.isShiftKeyDown() || player.isSleeping() || player.isSwimming() || player.isFallFlying() || player.isPassenger()) {
+            stopCharge(player);
+            return;
+        }
+        long now = player.level().getGameTime();
+        if (!tag.contains(CHARGE_START)) tag.putLong(CHARGE_START, now);
+        int ticks = UltramanCharge.ticksSince(tag.getLong(CHARGE_START), now);
+        int previousTicks = tag.getInt(CHARGE);
+        tag.putInt(CHARGE, ticks);
+        if (previousTicks == 0 || ticks == UltramanCharge.CHARGE_TICKS && previousTicks < ticks || now % 20 == 0) {
+            syncAnimation(player);
+        }
+        if (ticks < UltramanCharge.CHARGE_TICKS) {
+            if (ticks == 1 || ticks % 5 == 0) {
+                player.displayClientMessage(Component.translatable("message.miztinker.ultraman.charging",
+                        String.format(java.util.Locale.ROOT, "%.1f", (UltramanCharge.CHARGE_TICKS - ticks) / 20.0F)), true);
+            }
+        } else {
+            if (previousTicks < UltramanCharge.CHARGE_TICKS) {
+                player.displayClientMessage(Component.translatable("message.miztinker.ultraman.firing"), true);
+            }
+            shootBeam(player.serverLevel(), player, now);
+        }
     }
 
-    /* ===== 装备栏事件（脱下） ===== */
-    @Override
-    public void onUnequip(@NotNull IToolStackView tool, @NotNull ModifierEntry entry, EquipmentChangeContext context) {
-        if (!(context.getEntity() instanceof ServerPlayer player)) return;
+    private static void enterGiant(ServerPlayer player) {
+        CompoundTag tag = player.getPersistentData();
+        TransformationScaleState.ULTRAMAN.begin(tag, ScaleTypes.BASE.getScaleData(player));
 
-        // 如果替换物仍然带有该 modifier，则不移除权限（比如换了一件也带有特性的盔甲）
-        IToolStackView replacement = context.getReplacementTool();
-        if (replacement != null && replacement.getModifierLevel(this) > 0) return;
+        float previousMax = player.getMaxHealth();
+        AttributeInstance health = player.getAttribute(Attributes.MAX_HEALTH);
+        if (health != null) addHealthModifier(health);
+        player.setHealth(TransformationScaleState.rescaleHealth(player.getHealth(), previousMax, player.getMaxHealth()));
+        tag.putFloat(GIANT_MAX_HEALTH, player.getMaxHealth());
+        tag.putBoolean(GIANT, true);
+        stopCharge(player);
+    }
 
-        // 只有在非创造/旁观模式下关闭飞行权限
-        GameType gm = player.gameMode.getGameModeForPlayer();
-        if (gm != GameType.CREATIVE && gm != GameType.SPECTATOR) {
-            player.getAbilities().mayfly = false;
-            player.getAbilities().flying = false;
-            player.onUpdateAbilities();
+    private static void addHealthModifier(AttributeInstance health) {
+        health.removeModifier(HEALTH_UUID);
+        // Save the attribute with health, so an interrupted session cannot load giant HP into a normal HP cap.
+        health.addPermanentModifier(new AttributeModifier(HEALTH_UUID, "Ultraman Health", 1000,
+                AttributeModifier.Operation.ADDITION));
+    }
+
+    public static void resetTransformation(ServerPlayer player) {
+        resetTransformation(player, false);
+    }
+
+    public static void resetTransformationImmediately(ServerPlayer player) {
+        resetTransformation(player, true);
+    }
+
+    private static void resetTransformation(ServerPlayer player, boolean immediate) {
+        CompoundTag tag = player.getPersistentData();
+        AttributeInstance health = player.getAttribute(Attributes.MAX_HEALTH);
+        boolean hasHealth = health != null && health.getModifier(HEALTH_UUID) != null;
+        boolean transformed = tag.getBoolean(GIANT) || hasHealth;
+        if (transformed) {
+            float previousMax = hasHealth ? player.getMaxHealth()
+                    : tag.contains(GIANT_MAX_HEALTH) ? tag.getFloat(GIANT_MAX_HEALTH) : player.getMaxHealth();
+            if (hasHealth) health.removeModifier(HEALTH_UUID);
+            player.setHealth(TransformationScaleState.rescaleHealth(player.getHealth(), previousMax, player.getMaxHealth()));
+            tag.remove(GIANT);
+            tag.remove(GIANT_MAX_HEALTH);
         }
+        if (transformed || TransformationScaleState.ULTRAMAN.hasSavedState(tag)) {
+            TransformationScaleState.ULTRAMAN.restore(tag, ScaleTypes.BASE.getScaleData(player), immediate);
+        } else if (immediate && hasArmor(player)) {
+            TransformationScaleState.ULTRAMAN.repairLegacyOrphan(tag, ScaleTypes.BASE.getScaleData(player));
+        }
+        stopCharge(player);
+    }
 
-        // 同步重置所有巨化相关状态，防止残留
-        resetScaleAndHealth(player);
-        // 清除蓄力计数
-        player.getPersistentData().putInt(CHARGE_KEY.toString(), 0);
+    private static void stopCharge(ServerPlayer player) {
+        CompoundTag tag = player.getPersistentData();
+        int chargeTicks = tag.getInt(CHARGE);
+        boolean charging = chargeTicks > 0;
+        tag.remove(CHARGE_START);
+        tag.remove(CHARGE);
+        if (chargeTicks >= UltramanCharge.CHARGE_TICKS) {
+            for (int layer = 0; layer < BEAM_LAYERS.length; layer++) {
+                LaserBeams.remove(player.serverLevel(), beamId(player, layer));
+            }
+        }
+        if (charging) {
+            syncAnimation(player);
+            player.displayClientMessage(Component.empty(), true);
+        }
+    }
+
+    public static UltramanAnimationPacket animationPacket(ServerPlayer player) {
+        return new UltramanAnimationPacket(player.getUUID(), player.getPersistentData().getInt(CHARGE));
+    }
+
+    private static void syncAnimation(ServerPlayer player) {
+        MiztinkerNetwork.INSTANCE.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), animationPacket(player));
+    }
+
+    private static UUID beamId(Player player, int layer) {
+        UUID owner = player.getUUID();
+        return new UUID(owner.getMostSignificantBits() ^ 0x5C76F8236BE14A90L,
+                owner.getLeastSignificantBits() ^ layer);
+    }
+
+    private static void shootBeam(ServerLevel level, Player player, long now) {
+        Vec3 look = player.getLookAngle().normalize();
+        Vec3 right = new Vec3(-Math.cos(Math.toRadians(player.getYRot())), 0, -Math.sin(Math.toRadians(player.getYRot())));
+        Vec3 up = right.cross(look).normalize();
+        Vec3 start = player.getEyePosition().add(look.scale(player.getBbWidth() * 0.55))
+                .add(right.scale(player.getBbWidth() * 0.18)).subtract(up.scale(player.getBbHeight() * 0.21));
+        Vec3 end = start.add(look.scale(BEAM_LENGTH));
+        // At the normal 7x transformation this triples the beam thickness; larger bodies scale further.
+        float radiusScale = Math.min(LaserBeamStyle.MAX_RADIUS * 2, Math.max(3, player.getBbWidth() * 0.7F));
+        double hitRadius = radiusScale * 0.5;
+        if (now % 20 == 0) {
+            level.playSound(null, player.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1, 1);
+        }
+        // One broad-phase query per tick; each target is hurt only once along the ray.
+        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, new AABB(start, end).inflate(hitRadius),
+                entity -> entity != player && LaserBeams.canHit(entity))) {
+            AABB hitbox = target.getBoundingBox().inflate(hitRadius);
+            if (hitbox.contains(start) || hitbox.clip(start, end).isPresent()) {
+                forceHurt(target, player.damageSources().generic(), BEAM_DAMAGE);
+            }
+        }
+        if (now % 2 == 0) {
+            for (int layer = 0; layer < BEAM_LAYERS.length; layer++) {
+                LaserBeamStyle style = BEAM_LAYERS[layer];
+                LaserBeams.update(level, beamId(player, layer), start, end, style.withRadius(style.radius() * radiusScale), 6);
+            }
+        }
     }
 }

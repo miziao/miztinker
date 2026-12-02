@@ -1,0 +1,9 @@
+{
+  "icon": { "item": "miztinker:tinker_watch", "nbt": "{tic_display:1b,tic_materials:[\"tconstruct:ui_render#head\",\"tconstruct:ui_render#extra\"]}" },
+  "input_slots": [
+    { "filter": { "item": "tconstruct:large_plate" }, "icon": "tconstruct:large_plate", "translation_key": "item.tconstruct.large_plate", "x": 42, "y": 26 },
+    { "filter": { "item": "tconstruct:tough_binding" }, "icon": "tconstruct:tough_binding", "translation_key": "item.tconstruct.tough_binding", "x": 42, "y": 58 }
+  ],
+  "sortIndex": 5,
+  "translation_key": "item.miztinker.tinker_watch"
+}

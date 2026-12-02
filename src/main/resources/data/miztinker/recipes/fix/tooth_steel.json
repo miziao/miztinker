@@ -1,9 +1,25 @@
 {
   "type": "tconstruct:material",
   "ingredient": {
-  "item":"miztinker:tooth_steel_item"
+    "item": "miztinker:tooth_steel_item"
   },
   "value": 1,
   "needed": 1,
-  "material": "miztinker:tooth_steel"
+  "material": "miztinker:tooth_steel",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "miztinker:teeth"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/steel"
+      }
+    }
+  ]
 }

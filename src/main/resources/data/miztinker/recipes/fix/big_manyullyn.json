@@ -1,9 +1,15 @@
 {
   "type": "tconstruct:material",
   "ingredient": {
-  "item":"miztinker:big_manyullyn_ingot"
+    "item": "miztinker:big_manyullyn_ingot"
   },
   "value": 1,
   "needed": 1,
-  "material": "miztinker:big_manyullyn"
+  "material": "miztinker:big_manyullyn",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:manyullyn_ingot"
+    }
+  ]
 }

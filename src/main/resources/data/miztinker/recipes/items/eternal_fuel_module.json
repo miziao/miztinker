@@ -1,5 +1,37 @@
 {
   "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "tconstruct:scorched_blocks"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "tconstruct:seared_blocks"
+      }
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:cinderslime_ingot"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:manyullyn_ingot"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:hepatizon_ingot"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:queens_slime_ingot"
+    }
+  ],
   "category": "misc",
   "pattern": [
     "bdc",

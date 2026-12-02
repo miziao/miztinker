@@ -1,6 +1,19 @@
 {
-    "craftable": true,
-    "tier": 6,
-    "sortOrder": 1,
-    "hidden": false
+  "condition": {
+    "type": "forge:and",
+    "values": [
+      {
+        "type": "forge:mod_loaded",
+        "modid": "fromtheshadows"
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "fromtheshadows:diabolium_ingot"
+      }
+    ]
+  },
+  "craftable": true,
+  "tier": 6,
+  "sortOrder": 1,
+  "hidden": false
 }

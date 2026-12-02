@@ -1,0 +1,25 @@
+{
+  "condition": {
+    "type": "forge:and",
+    "values": [
+      {
+        "type": "forge:not",
+        "value": {
+          "type": "forge:tag_empty",
+          "tag": "tconstruct:anvil_metal"
+        }
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "type": "forge:tag_empty",
+          "tag": "forge:glass_panes"
+        }
+      }
+    ]
+  },
+  "craftable": true,
+  "tier": 6,
+  "sortOrder": 0,
+  "hidden": false
+}

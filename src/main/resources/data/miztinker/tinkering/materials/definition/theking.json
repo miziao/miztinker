@@ -1,6 +1,19 @@
 {
-    "craftable": true,
-    "tier": 10,
-    "sortOrder": 1,
-    "hidden": false
+  "condition": {
+    "type": "forge:and",
+    "values": [
+      {
+        "type": "forge:mod_loaded",
+        "modid": "craziness_awakened"
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "craziness_awakened:king_scales"
+      }
+    ]
+  },
+  "craftable": true,
+  "tier": 10,
+  "sortOrder": 1,
+  "hidden": false
 }

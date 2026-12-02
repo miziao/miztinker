@@ -5,5 +5,15 @@
     "amount": 90,
     "fluid": "miztinker:molten_ultimate"
   },
-  "temperature": 1500
+  "temperature": 1500,
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "craziness_awakened"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "craziness_awakened:ultimate_ingot"
+    }
+  ]
 }

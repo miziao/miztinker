@@ -28,14 +28,11 @@ public class OreMeltingRecipeMixin {
             BlockEntity controller = mizi$getController(inv);
             if (controller == null) return;
 
-            float totalMultiplier = SmelteryComponentHelper.getProductionMultiplier(controller);
-            float configBase = Config.COMMON.repairKitAmount.get().floatValue();
+            double totalMultiplier = SmelteryComponentHelper.getProductionMultiplier(controller);
+            double configBase = Config.COMMON.repairKitAmount.get().doubleValue();
 
             if (totalMultiplier != configBase) {
-                float safeConfigBase = Math.max(configBase, 0.001f);
-                int baseAmount = (int) (original.getAmount() / safeConfigBase);
-
-                int newAmount = (int) (baseAmount * totalMultiplier);
+                int newAmount = SmelteryComponentHelper.scaleProductionAmount(original.getAmount(), configBase, totalMultiplier);
 
                 cir.setReturnValue(new FluidStack(original.getFluid(), newAmount));
             }

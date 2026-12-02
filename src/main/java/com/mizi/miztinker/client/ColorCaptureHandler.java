@@ -24,7 +24,8 @@ public class ColorCaptureHandler {
 
     @SubscribeEvent
     public static void onClientAttack(AttackEntityEvent event) {
-        if (event.getEntity().level.isClientSide && event.getEntity() == Minecraft.getInstance().player) {
+        if (event.getEntity().level.isClientSide && event.getEntity() == Minecraft.getInstance().player
+                && event.getEntity().isShiftKeyDown()) {
             if (event.getTarget() instanceof LivingEntity target) {
                 ItemStack stack = event.getEntity().getMainHandItem();
 

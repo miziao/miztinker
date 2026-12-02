@@ -1,5 +1,6 @@
 package com.mizi.miztinker.util;
 
+import com.mizi.miztinker.config.MiztinkerConfig;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -37,6 +38,11 @@ public class ToolTransformationHandler {
         }
 
         Player player = event.player;
+        if (!MiztinkerConfig.ENABLE_HEAVY_IRON_TRANSFORM.get()) {
+            // Recheck the held tool if the config is enabled again without switching items.
+            LAST_HELD_ITEM.remove(player.getUUID());
+            return;
+        }
         ItemStack currentStack = player.getMainHandItem();
         ItemStack lastStack = LAST_HELD_ITEM.get(player.getUUID());
 

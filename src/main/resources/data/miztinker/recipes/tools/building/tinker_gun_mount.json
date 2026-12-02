@@ -1,0 +1,4 @@
+{
+  "conditions": [{ "type": "forge:item_exists", "item": "miztinker:tinker_gun_mount" }],
+  "type": "tconstruct:tool_building", "result": "miztinker:tinker_gun_mount", "result_count": 1
+}

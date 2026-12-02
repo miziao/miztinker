@@ -1,12 +1,52 @@
 {
-    "conditions": [
+  "condition": {
+    "type": "forge:and",
+    "values": [
+      {
+        "type": "forge:or",
+        "values": [
+          {
+            "type": "forge:and",
+            "values": [
+              {
+                "type": "forge:item_exists",
+                "item": "goety:cursed_ingot"
+              },
+              {
+                "type": "forge:mod_loaded",
+                "modid": "goety"
+              }
+            ]
+          },
+          {
+            "type": "forge:and",
+            "values": [
+              {
+                "type": "forge:not",
+                "value": {
+                  "type": "forge:item_exists",
+                  "item": "goety:cursed_ingot"
+                }
+              },
+              {
+                "type": "forge:not",
+                "value": {
+                  "type": "forge:tag_empty",
+                  "tag": "forge:ingots/gold"
+                }
+              }
+            ]
+          }
+        ]
+      },
       {
         "type": "forge:item_exists",
         "item": "miztinker:ten_thousand_souls_item"
       }
-    ],
-    "craftable": true,
-    "tier": 1000,
-    "sortOrder": 1,
-    "hidden": false
-  }
+    ]
+  },
+  "craftable": true,
+  "tier": 1000,
+  "sortOrder": 1,
+  "hidden": false
+}

@@ -1,9 +1,46 @@
 {
   "type": "tconstruct:material",
   "ingredient": {
-  "item":"miztinker:emerald_gem_old"
+    "item": "miztinker:emerald_gem_old"
   },
   "value": 1,
   "needed": 1,
-  "material": "miztinker:emerald_old"
+  "material": "miztinker:emerald_old",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "miztinker:template"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/emerald"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "miztinker:chainmail"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/iron"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/diamond"
+      }
+    }
+  ]
 }

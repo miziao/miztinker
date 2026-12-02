@@ -1,5 +1,21 @@
 {
   "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/iron"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "miztinker:tcon_bone"
+      }
+    }
+  ],
   "category": "misc",
   "pattern": [
     "bbb",
@@ -7,8 +23,15 @@
     "   "
   ],
   "key": {
-    "b": { "tag": "forge:ingots/iron" },
-    "c": { "tag": "miztinker:tcon_bone" }
+    "b": {
+      "tag": "forge:ingots/iron"
+    },
+    "c": {
+      "tag": "miztinker:tcon_bone"
+    }
   },
-  "result": { "item": "miztinker:iron_teeth", "count": 1 }
+  "result": {
+    "item": "miztinker:iron_teeth",
+    "count": 1
+  }
 }

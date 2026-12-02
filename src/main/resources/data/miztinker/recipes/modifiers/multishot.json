@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    { "item": "minecraft:spyglass" },
+    { "item": "minecraft:spyglass" },
+    { "item": "minecraft:spider_eye", "amount_needed": 4 },
+    { "item": "miztinker:gold_coin", "amount_needed": 15 }
+  ],
+  "result": "tconstruct:multishot",
+  "slots": { "abilities": 1 },
+  "tools": [
+    { "item": "miztinker:moms_knife" }
+  ]
+}

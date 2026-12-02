@@ -1,5 +1,21 @@
 {
   "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:obsidian"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "tconstruct:casts/gold"
+      }
+    }
+  ],
   "category": "misc",
   "pattern": [
     "bbb",
@@ -7,8 +23,15 @@
     "bbb"
   ],
   "key": {
-    "b": { "tag": "forge:obsidian" },
-    "c": { "tag": "tconstruct:casts/gold" }
+    "b": {
+      "tag": "forge:obsidian"
+    },
+    "c": {
+      "tag": "tconstruct:casts/gold"
+    }
   },
-  "result": { "item": "miztinker:reinforcement_old", "count": 1 }
+  "result": {
+    "item": "miztinker:reinforcement_old",
+    "count": 1
+  }
 }

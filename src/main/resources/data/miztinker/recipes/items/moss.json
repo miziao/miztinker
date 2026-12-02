@@ -1,15 +1,42 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:cobblestone/mossy"
+      }
+    }
+  ],
   "ingredients": [
-    { "tag": "forge:cobblestone/mossy" },
-    { "tag": "forge:cobblestone/mossy" },
-    { "tag": "forge:cobblestone/mossy" },
-    { "tag": "forge:cobblestone/mossy" },
-    { "tag": "forge:cobblestone/mossy" },
-    { "tag": "forge:cobblestone/mossy" },
-    { "tag": "forge:cobblestone/mossy" },
-    { "tag": "forge:cobblestone/mossy" },
-    { "tag": "forge:cobblestone/mossy" }
+    {
+      "tag": "forge:cobblestone/mossy"
+    },
+    {
+      "tag": "forge:cobblestone/mossy"
+    },
+    {
+      "tag": "forge:cobblestone/mossy"
+    },
+    {
+      "tag": "forge:cobblestone/mossy"
+    },
+    {
+      "tag": "forge:cobblestone/mossy"
+    },
+    {
+      "tag": "forge:cobblestone/mossy"
+    },
+    {
+      "tag": "forge:cobblestone/mossy"
+    },
+    {
+      "tag": "forge:cobblestone/mossy"
+    },
+    {
+      "tag": "forge:cobblestone/mossy"
+    }
   ],
   "result": {
     "item": "miztinker:moss",

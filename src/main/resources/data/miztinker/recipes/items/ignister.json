@@ -1,33 +1,63 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "pattern": [
-      " f ",
-      "a e",
-      "bcd"
-    ],
-    "key": {
-      "a": {
-        "item": "legendary_monsters:the_great_frost"
-      },
-      "b": {
-        "item": "legendary_monsters:fiery_jaw"
-      },
-      "c": {
-        "item": "legendary_monsters:chorus_blade"
-      },
-      "d": {
-        "item": "legendary_monsters:soul_great_sword"
-      },
-      "e": {
-        "item": "legendary_monsters:mossy_hammer"
-      },
-      "f": {
-        "item": "legendary_monsters:axe_of_lightning"
-      }
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "legendary_monsters"
     },
-    "result": {
-      "item": "miztinker:ignister",
-      "count": 1
+    {
+      "type": "forge:item_exists",
+      "item": "legendary_monsters:the_great_frost"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "legendary_monsters:fiery_jaw"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "legendary_monsters:chorus_blade"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "legendary_monsters:soul_great_sword"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "legendary_monsters:mossy_hammer"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "legendary_monsters:axe_of_lightning"
     }
+  ],
+  "category": "misc",
+  "pattern": [
+    " f ",
+    "a e",
+    "bcd"
+  ],
+  "key": {
+    "a": {
+      "item": "legendary_monsters:the_great_frost"
+    },
+    "b": {
+      "item": "legendary_monsters:fiery_jaw"
+    },
+    "c": {
+      "item": "legendary_monsters:chorus_blade"
+    },
+    "d": {
+      "item": "legendary_monsters:soul_great_sword"
+    },
+    "e": {
+      "item": "legendary_monsters:mossy_hammer"
+    },
+    "f": {
+      "item": "legendary_monsters:axe_of_lightning"
+    }
+  },
+  "result": {
+    "item": "miztinker:ignister",
+    "count": 1
+  }
 }

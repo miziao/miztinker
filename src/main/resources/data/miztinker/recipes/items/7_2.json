@@ -1,5 +1,11 @@
 {
   "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:sky_slime_crystal_block"
+    }
+  ],
   "pattern": [
     " a ",
     "bcd",

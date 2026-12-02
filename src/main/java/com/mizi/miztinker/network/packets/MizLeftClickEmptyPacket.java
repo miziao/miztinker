@@ -1,5 +1,6 @@
 package com.mizi.miztinker.network.packets;
 
+import com.mizi.miztinker.item.tool.moms_knife;
 import com.mizi.miztinker.modifier.hook.LeftClickModifierHook;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
@@ -10,9 +11,23 @@ import net.minecraftforge.network.NetworkEvent;
 import java.util.function.Supplier;
 
 public class MizLeftClickEmptyPacket {
-    public MizLeftClickEmptyPacket() {}
-    public MizLeftClickEmptyPacket(FriendlyByteBuf buf) {}
-    public void toBytes(FriendlyByteBuf buf) {}
+    private final boolean release;
+
+    public MizLeftClickEmptyPacket() {
+        this(false);
+    }
+
+    public MizLeftClickEmptyPacket(boolean release) {
+        this.release = release;
+    }
+
+    public MizLeftClickEmptyPacket(FriendlyByteBuf buf) {
+        this.release = buf.readBoolean();
+    }
+
+    public void toBytes(FriendlyByteBuf buf) {
+        buf.writeBoolean(this.release);
+    }
 
     public boolean handle(Supplier<NetworkEvent.Context> supplier) {
         NetworkEvent.Context context = supplier.get();
@@ -20,7 +35,12 @@ public class MizLeftClickEmptyPacket {
             ServerPlayer player = context.getSender();
             if (player != null) {
                 ItemStack stack = player.getMainHandItem();
-                LeftClickModifierHook.handleLeftClick(stack, player, EquipmentSlot.MAINHAND);
+                if (this.release) {
+                    moms_knife.releaseCharge(player);
+                } else {
+                    moms_knife.handleServerLeftClick(player);
+                    LeftClickModifierHook.handleLeftClick(stack, player, EquipmentSlot.MAINHAND);
+                }
             }
         });
         return true;

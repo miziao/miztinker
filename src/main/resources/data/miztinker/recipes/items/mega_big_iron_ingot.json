@@ -1,10 +1,25 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/iron"
+      }
+    }
+  ],
   "category": "misc",
   "ingredients": [
-    { "tag": "forge:ingots/iron" },
-    { "item": "miztinker:megastone_iron" },
-    { "item": "miztinker:dynamax_band" }
+    {
+      "tag": "forge:ingots/iron"
+    },
+    {
+      "item": "miztinker:megastone_iron"
+    },
+    {
+      "item": "miztinker:dynamax_band"
+    }
   ],
   "result": {
     "item": "miztinker:mega_big_iron_ingot",

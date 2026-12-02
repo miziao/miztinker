@@ -2,6 +2,8 @@ package com.mizi.miztinker.item.tool.until;
 
 import com.mizi.miztinker.item.tool.*;
 import com.mizi.miztinker.MiztinkerTab;
+import com.mizi.miztinker.tcon_gun.TconGunCompat;
+import com.mizi.miztinker.tcon_gun.tool.TinkerGunMountItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ArmorItem;
@@ -50,7 +52,7 @@ public class MiztinkerTools extends MiztinkerTab {
 
     public static final RegistryObject<CreativeModeTab> tabTools = CREATIVE_TABS.register(
             "tools", () -> CreativeModeTab.builder()
-                    .title(Component.translatable("Miztinker.tool.tab"))
+                    .title(Component.translatable("miztinker.tool.tab"))
                     .icon(() -> MiztinkerTools.lollipop.get().getRenderTool())
                     .displayItems(MiztinkerTools::addTabItems)
                     .withTabsBefore(MiztinkerTab.TAB.getId())
@@ -64,6 +66,10 @@ public class MiztinkerTools extends MiztinkerTab {
     public static final ItemObject<ModifiableItem> lollipop = TINKER_ITEMS.register("lollipop", () -> new lollipop(new Item.Properties().stacksTo(1)));
     public static final ItemObject<ModifiableItem> tinker_loli_pickaxe = TINKER_ITEMS.register("tinker_loli_pickaxe", () -> new tinker_loli_pickaxe(new Item.Properties().stacksTo(1)));
     public static final ItemObject<ModifiableItem> old_sword = TINKER_ITEMS.register("old_sword", () -> new old_sword(new Item.Properties().stacksTo(1)));
+    public static final ItemObject<ModifiableItem> moms_knife = TINKER_ITEMS.register("moms_knife", () -> new moms_knife(new Item.Properties().stacksTo(1)));
+    public static final ItemObject<ModifiableItem> tinker_watch = TINKER_ITEMS.register("tinker_watch", () -> new TinkerWatchItem(new Item.Properties().stacksTo(1)));
+    public static final ItemObject<ModifiableItem> tinker_gun_mount = TconGunCompat.isLoaded()
+            ? TINKER_ITEMS.register("tinker_gun_mount", () -> new TinkerGunMountItem(new Item.Properties().stacksTo(1))) : null;
     public static final ItemObject<ModifiableItem> broom = TINKER_ITEMS.register("broom", () -> new Broom(new Item.Properties().stacksTo(1)));
     public static final ItemObject<ModifiableItem> murasama = TINKER_ITEMS.register("murasama", () -> new murasama(new Item.Properties().stacksTo(1)));
     public static final Item.Properties ToolItem = new Item.Properties().stacksTo(1);
@@ -75,6 +81,9 @@ public class MiztinkerTools extends MiztinkerTab {
         acceptTool(output, lollipop);
         acceptTool(output, tinker_loli_pickaxe);
         acceptTool(output, old_sword);
+        acceptTool(output, moms_knife);
+        acceptTool(output, tinker_watch);
+        if (tinker_gun_mount != null) acceptTool(output, tinker_gun_mount);
         acceptTool(output, broom);
         acceptTool(output, murasama);
 

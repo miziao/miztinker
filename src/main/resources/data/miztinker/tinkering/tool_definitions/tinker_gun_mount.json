@@ -1,0 +1,15 @@
+{
+  "modules": [
+    { "type": "tconstruct:part_stats", "parts": [
+      { "item": "tconguns:gun_handle", "scale": 1.0 },
+      { "item": "tconguns:gun_handle", "scale": 1.0 },
+      { "item": "tconguns:barrel", "scale": 1.0 }
+    ], "primary_part": 2 },
+    { "type": "tconstruct:default_materials", "materials": [
+      { "type": "tconstruct:random", "tier": 1 },
+      { "type": "tconstruct:random", "tier": 1 },
+      { "type": "tconstruct:random", "tier": 1 }
+    ] },
+    { "type": "tconstruct:fixed_material_name", "index": 2 }
+  ]
+}

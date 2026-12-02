@@ -2,7 +2,9 @@ package com.mizi.miztinker;
 
 import com.mizi.miztinker.client.MaimaiFullRenderer;
 import com.mizi.miztinker.config.MiztinkerConfig;
+import com.mizi.miztinker.config.MiztinkerClientConfig;
 import com.mizi.miztinker.entity.MiztinkerEntityRegister;
+import com.mizi.miztinker.entity.SwordRidingEntity;
 import com.mizi.miztinker.entity.boss.entity.MiziAo;
 import com.mizi.miztinker.entity.boss.entity.TitanWarden;
 import com.mizi.miztinker.entity.boss.render.MiziAoRenderer;
@@ -83,6 +85,8 @@ public class miztinker {
         MiztinkerParticlesRegister.PARTICLE_TYPES.register(modBus);
         MinecraftForge.EVENT_BUS.register(new ServerTickHandler());
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, MiztinkerConfig.SPEC);
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ModLoadingContext.get().registerConfig(
+                ModConfig.Type.CLIENT, MiztinkerClientConfig.SPEC, MiztinkerClientConfig.FILE_NAME));
         MiztinkerRegistry.RECIPE_SERIALIZERS.register(modBus);
         MiZiTab.CREATIVE_MODE_TABS.register(modBus);
         modBus.addListener(this::commonSetup);
@@ -98,6 +102,7 @@ public class miztinker {
     public static void addAttribute(EntityAttributeCreationEvent event) {
         event.put(MiztinkerEntityRegister.MIZI_AO.get(), MiziAo.createAttributes().build());
         event.put(MiztinkerEntityRegister.TITAN_WARDEN.get(), TitanWarden.createAttributes().build());
+        event.put(MiztinkerEntityRegister.sword_riding.get(), SwordRidingEntity.createAttributes().build());
     }
 
     @SubscribeEvent

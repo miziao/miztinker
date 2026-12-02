@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "miztinker:soulization_helmet",
+    "miztinker:soulization_chestplate",
+    "miztinker:soulization_leggings",
+    "miztinker:soulization_boots"
+  ]
+}

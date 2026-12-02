@@ -1,9 +1,24 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots"
+      }
+    }
+  ],
   "ingredients": [
-    { "item": "miztinker:maimai_full" },
-    { "item": "miztinker:dx" },
-    { "tag": "forge:ingots" }
+    {
+      "item": "miztinker:maimai_full"
+    },
+    {
+      "item": "miztinker:dx"
+    },
+    {
+      "tag": "forge:ingots"
+    }
   ],
   "result": {
     "item": "miztinker:dx_ingot"

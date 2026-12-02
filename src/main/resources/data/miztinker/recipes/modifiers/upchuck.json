@@ -1,0 +1,31 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "item": "minecraft:slime_block",
+      "amount_needed": 8
+    },
+    {
+      "item": "minecraft:clock"
+    },
+    {
+      "item": "minecraft:shroomlight",
+      "amount_needed": 16
+    },
+    {
+      "item": "miztinker:soul_essence"
+    },
+    {
+      "item": "miztinker:meteorite_core"
+    }
+  ],
+  "level": 1,
+  "result": "miztinker:upchuck",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "item": "miztinker:tinker_watch"
+  }
+}

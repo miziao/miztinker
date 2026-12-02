@@ -1,6 +1,10 @@
 {
-    "craftable": true,
-    "tier": 44,
-    "sortOrder": 1,
-    "hidden": false
+  "condition": {
+    "type": "forge:item_exists",
+    "item": "tconstruct:manyullyn_ingot"
+  },
+  "craftable": true,
+  "tier": 44,
+  "sortOrder": 1,
+  "hidden": false
 }

@@ -1,5 +1,70 @@
 {
   "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/niter"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/cinnabar"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/emerald"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/ruby"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "miztinker:tcon_crystal"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/ocean_gemstone"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/sapphire"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/amethyst"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/diamond"
+      }
+    }
+  ],
   "category": "misc",
   "pattern": [
     "abc",
@@ -7,15 +72,36 @@
     "hig"
   ],
   "key": {
-    "a": { "tag": "forge:gems/niter" },
-    "b": { "tag": "forge:gems/cinnabar" },
-    "c": { "tag": "forge:gems/emerald" },
-    "d": { "tag": "forge:gems/ruby" },
-    "e":{ "tag": "miztinker:tcon_crystal" },
-    "f": { "tag": "forge:gems/ocean_gemstone" },
-    "g": { "tag": "forge:gems/sapphire" },
-    "h": { "tag": "forge:gems/amethyst" },
-    "i": { "tag": "forge:gems/diamond" }
+    "a": {
+      "tag": "forge:gems/niter"
+    },
+    "b": {
+      "tag": "forge:gems/cinnabar"
+    },
+    "c": {
+      "tag": "forge:gems/emerald"
+    },
+    "d": {
+      "tag": "forge:gems/ruby"
+    },
+    "e": {
+      "tag": "miztinker:tcon_crystal"
+    },
+    "f": {
+      "tag": "forge:gems/ocean_gemstone"
+    },
+    "g": {
+      "tag": "forge:gems/sapphire"
+    },
+    "h": {
+      "tag": "forge:gems/amethyst"
+    },
+    "i": {
+      "tag": "forge:gems/diamond"
+    }
   },
-  "result": { "item": "miztinker:terrestrial_artifact_item", "count": 1 }
+  "result": {
+    "item": "miztinker:terrestrial_artifact_item",
+    "count": 1
+  }
 }

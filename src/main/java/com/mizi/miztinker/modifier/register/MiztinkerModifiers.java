@@ -59,8 +59,11 @@ public class MiztinkerModifiers {
     //飞行
     public static final StaticModifier<Fly> FLY = MODIFIERS.register("fly", Fly::new);
 
+    // 更大
+    public static final StaticModifier<Bigger> BIGGER = MODIFIERS.register("bigger", Bigger::new);
 
-    public static final StaticModifier<Chloroplast> CHLOROPLAST_STATIC_MODIFIER = MODIFIERS.register("chloroplast", Chloroplast::new);
+
+    public static final StaticModifier<Chlorophyte> CHLOROPHYTE_STATIC_MODIFIER = MODIFIERS.register("chlorophyte", Chlorophyte::new);
 
     //血液护盾
     public static final StaticModifier<BloodShield> BLOOD_SHIELD_STATIC_MODIFIER= ModList.get().isLoaded("vampirism") ? MODIFIERS.register("blood_shield",BloodShield::new) : null;
@@ -175,6 +178,9 @@ public class MiztinkerModifiers {
 
     public static final StaticModifier<GreyMatter> GREY_MATTER_STATIC_MODIFIER= ModList.get().isLoaded("pehkui") ? MODIFIERS.register("greymatter",GreyMatter::new) : null;
 
+    public static final StaticModifier<Ghostfreak> GHOSTFREAK = MODIFIERS.register("ghostfreak", Ghostfreak::new);
+    public static final StaticModifier<Upchuck> UPCHUCK = ModList.get().isLoaded("pehkui") ? MODIFIERS.register("upchuck", Upchuck::new) : null;
+
     public static final StaticModifier<WoundEffectAttack > WOUND_EFFECT_ATTACK_STATIC_MODIFIER = MODIFIERS.register("woundeffectattack", WoundEffectAttack ::new);
 
     public static final StaticModifier<Tiga > TIGA_STATIC_MODIFIER = MODIFIERS.register("tiga", Tiga ::new);
@@ -248,6 +254,8 @@ public class MiztinkerModifiers {
     public static final StaticModifier<DamageModifier> VALET_TEIN = MODIFIERS.register("valet_tein", () -> new DamageModifier(0.0F, 100));
 
     public static final StaticModifier<Triple_Seven> TRIPLE_SEVEN_STATIC_MODIFIER = MODIFIERS.register("triple_seven", Triple_Seven::new);
+
+    public static final StaticModifier<SlotMachine> SLOT_MACHINE = MODIFIERS.register("slot_machine", SlotMachine::new);
 
     public static final StaticModifier<EnderManSoul> ENDER_MAN_SOUL_STATIC_MODIFIER = MODIFIERS.register("ender_man_soul", EnderManSoul::new);
 
@@ -502,6 +510,8 @@ public class MiztinkerModifiers {
     public static final StaticModifier<BloodStomach> BLOOD_STOMACH_STATIC_MODIFIER= ModList.get().isLoaded("vampirism") ? MODIFIERS.register("blood_stomach",BloodStomach::new) : null;
 
     public static final StaticModifier<LightningVortexSlash> LIGHTNING_VORTEX_SLASH_STATIC_MODIFIER= MODIFIERS.register("lightning_vortex_slash", LightningVortexSlash::new);
+
+    public static final StaticModifier<SwordRiding> SWORD_RIDING_STATIC_MODIFIER = MODIFIERS.register("sword_riding", SwordRiding::new);
 
     public static final StaticModifier<WirelessCraftingGrid> WIRELESS_CRAFTING_GRID_STATIC_MODIFIER= ModList.get().isLoaded("refinedstorageaddons") ? MODIFIERS.register("wireless_crafting_grid",WirelessCraftingGrid::new) : null;
 

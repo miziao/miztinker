@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "tconstruct:anvil_metal"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:glass_panes"
+      }
+    }
+  ],
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bbc",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "tag": "tconstruct:anvil_metal"
+    },
+    "b": {
+      "tag": "forge:glass_panes"
+    },
+    "c": {
+      "item": "minecraft:lever"
+    }
+  },
+  "result": {
+    "item": "miztinker:slot_machine",
+    "count": 1
+  }
+}

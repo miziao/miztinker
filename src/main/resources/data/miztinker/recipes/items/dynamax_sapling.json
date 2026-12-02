@@ -1,8 +1,21 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "minecraft:saplings"
+      }
+    }
+  ],
   "ingredients": [
-    { "item": "miztinker:dynamax_band" },
-    { "tag": "minecraft:saplings" }
+    {
+      "item": "miztinker:dynamax_band"
+    },
+    {
+      "tag": "minecraft:saplings"
+    }
   ],
   "result": {
     "item": "miztinker:dynamax_sapling",

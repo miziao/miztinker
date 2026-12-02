@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "miztinker:meteorite_power_defense",
+    "miztinker:meteorite_power_upgrades",
+    "miztinker:meteorite_power_souls",
+    "miztinker:meteorite_power_abilities"
+  ]
+}

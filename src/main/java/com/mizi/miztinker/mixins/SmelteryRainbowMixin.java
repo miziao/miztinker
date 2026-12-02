@@ -1,6 +1,6 @@
 package com.mizi.miztinker.mixins;
 
-import com.mizi.miztinker.modifier.register.MiztinkerFluidRegister;
+import com.mizi.miztinker.recipes.RainbowSmelteryConversion;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
@@ -35,7 +35,7 @@ public abstract class SmelteryRainbowMixin {
         SmelteryTank<?> tank = structure.getTank();
         int tankCount = tank.getTanks();
 
-        if (tankCount < 20) {
+        if (tankCount < RainbowSmelteryConversion.REQUIRED_FLUID_TYPES) {
             return;
         }
 
@@ -49,7 +49,7 @@ public abstract class SmelteryRainbowMixin {
             }
         }
 
-        if (uniqueFluids.size() >= 20) {
+        if (uniqueFluids.size() >= RainbowSmelteryConversion.REQUIRED_FLUID_TYPES) {
             mizi$executeConversion(structure, tank);
         }
     }
@@ -70,10 +70,7 @@ public abstract class SmelteryRainbowMixin {
             }
         }
 
-        FluidStack rainbow = new FluidStack(
-                MiztinkerFluidRegister.RAINBOW_MATERIAL.get(),
-                900
-        );
+        FluidStack rainbow = RainbowSmelteryConversion.INSTANCE.getOutput();
 
         tank.fill(rainbow, IFluidHandler.FluidAction.EXECUTE);
         structure.setChanged();

@@ -1,0 +1,28 @@
+{
+  "icon": {
+    "item": "miztinker:moms_knife",
+    "nbt": "{Damage:0,tic_broken:0b,tic_display:1b,tic_materials:[\"tconstruct:ui_render#head\",\"tconstruct:ui_render#handle\"]}"
+  },
+  "input_slots": [
+    {
+      "filter": {
+        "item": "tconstruct:broad_blade"
+      },
+      "icon": "tconstruct:broad_blade",
+      "translation_key": "item.tconstruct.broad_blade",
+      "x": 42,
+      "y": 26
+    },
+    {
+      "filter": {
+        "item": "tconstruct:tough_handle"
+      },
+      "icon": "tconstruct:tough_handle",
+      "translation_key": "item.tconstruct.tough_handle",
+      "x": 24,
+      "y": 58
+    }
+  ],
+  "sortIndex": 4,
+  "translation_key": "item.miztinker.moms_knife"
+}

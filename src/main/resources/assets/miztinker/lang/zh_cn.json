@@ -1,7 +1,7 @@
 {
   "miztinker_tab": "米工匠",
 
-  "Miztinker.tool.tab": "米工匠 工具",
+
 
   "modifier.miztinker.alloying": "合金化",
   "modifier.miztinker.alloying.flavor": "比普通金属更加强大",
@@ -242,11 +242,35 @@
   "modifier.miztinker.awakenultraman.requirements": "需要Theme from ULTRAMAN作为前置",
   "modifier.miztinker.awaken_ultraman": "Theme from ULTRAMAN·觉醒",
   "modifier.miztinker.awaken_ultraman.flavor": "银色的流星,ULTRAMAN",
-  "modifier.miztinker.awaken_ultraman.description": "获得飞行能力,穿戴上时按下匠魂的护腿交互键变身,再次按下取消,变身后获得1000点最大生命值,抗性提升4,体型会变得很大,同时持续下蹲8秒以后释放进化光流,持续下蹲即可持续发射,进化光流造成切断伤害",
+  "modifier.miztinker.awaken_ultraman.description": "获得飞行能力,穿戴上时按下匠魂的护腿交互键变身,再次按下取消,变身后获得1000点最大生命值,抗性提升4,体型会变得很大,同时持续下蹲以后释放进化光流,持续下蹲即可持续发射,进化光流造成切断伤害",
+  "message.miztinker.ultraman.charging": "§b进化光线・奔流：聚能中 %s秒",
+  "message.miztinker.ultraman.firing": "§b进化光线・奔流！",
 
   "modifier.miztinker.greymatter": "小奇兵",
+  "message.miztinker.greymatter.enabled": "§3英雄变身 小奇兵!",
+  "message.miztinker.greymatter.duplicate": "§a你使用了小奇兵的智慧使得周围的掉落物翻倍了!",
+  "message.miztinker.transformation.disabled": "§3解除变身",
   "modifier.miztinker.greymatter.flavor": "哦 烦馁,应该变四手霸王或者钻石战神的 ",
-  "modifier.miztinker.greymatter.description": "穿戴上时在物品上右键变身,再次按下取消,变身后获得跳跃提升10,速度5,最大生命值变为5,体型会变得很小,但在你变身后周围3x3范围内的掉落物会每隔5分钟翻倍一次",
+  "modifier.miztinker.greymatter.description": "手持匠魂手表时,在物品栏中空光标右键手表,拍到表盘时变身,再次按下取消 变身后获得跳跃提升10 速度5 最大生命值变为5,体型会变得很小 周围3x3范围内的掉落物每隔5分钟翻倍一次",
+
+  "modifier.miztinker.ghostfreak": "鬼影",
+  "modifier.miztinker.ghostfreak.flavor": "注意不要让伊克透瑞星人的防护外皮受损...",
+  "modifier.miztinker.ghostfreak.description": "手持匠魂手表时,在物品栏中空光标右键手表,拍到表盘时变身,再次按下取消 变身后获得幽魂化,接触任意流体会暂停能力,离开流体后恢复",
+  "message.miztinker.ghostfreak.enabled": "§3英雄变身 鬼影!",
+
+  "modifier.miztinker.upchuck": "恶爆蛙",
+  "modifier.miztinker.upchuck.flavor": "吃进去，再还给你！",
+  "modifier.miztinker.upchuck.description": "主副手持有匠魂手表时,在物品栏中空光标右键手表,拍到表盘时切换变身,身高减半 主手空着或持有手表时,长按右键空气吞食方块或非玩家生物,有储量时按左键喷吐,无储量时正常攻击 双击下蹲可短暂吞噬伤害并复制伤害类型",
+  "message.miztinker.upchuck.enabled": "§a英雄变身 恶爆蛙！",
+  "message.miztinker.upchuck.absorbing": "§a恶爆蛙：伤害吞噬已开启！",
+  "entity.miztinker.upchuck_block": "被抓取的方块",
+  "gui.miztinker.upchuck.title": "恶爆蛙",
+  "gui.miztinker.upchuck.ready": "伤害吞噬就绪",
+  "gui.miztinker.upchuck.absorbing": "吞噬中 %s秒",
+  "gui.miztinker.upchuck.cooldown": "吞噬冷却 %s秒",
+  "gui.miztinker.upchuck.duration": "喷吐时长：%s秒",
+  "gui.miztinker.upchuck.range": "喷吐距离：%s格",
+  "gui.miztinker.upchuck.damage": "喷吐伤害：%s",
 
   "modifier.miztinker.souls": "灵魂共生",
   "modifier.miztinker.souls.flavor": "萨满巫术...",
@@ -420,7 +444,9 @@
 
   "modifier.miztinker.futurediary": "未来日记",
   "modifier.miztinker.futurediary.flavor":"当'无差别日记'与'爱人日记'组合起来会发生什么?",
-  "modifier.miztinker.futurediary.description":"副手持有时生效,持有时闪避一切伤害,但是每次闪避有低概率直接损坏对应工具,损坏时强制死亡",
+  "modifier.miztinker.futurediary.description":"副手持有时生效,持有时闪避一切伤害,但是每次闪避有低概率直接损坏对应工具,损坏时强制死亡,同时每次攻击都会击中要害,造成5倍伤害",
+  "message.miztinker.futurediary.prediction":"未来日记预知了你的受伤：避免了 %s",
+  "message.miztinker.futurediary.dead_end":"你的未来日记在战斗中损坏了……Dead End...",
 
   "modifier.miztinker.dropfountain": "掉落物喷泉",
   "modifier.miztinker.dropfountain.flavor":"持续喷射,直到死亡",
@@ -718,7 +744,6 @@
 "modifier.miztinker.extraterrestrial_forces_botania.description":"你可以通过物品栏右键强制将附魔给予匠魂工具,也可以将普通书将给予的附魔提取出来",
   "message.miztinker.enchant_injected": "§d[界外之力] §b附魔注入：§f%s",
   "message.miztinker.enchant_extracted": "§a[界外之力] 所有附魔已提取至书中！",
-  "tooltip.miztinker.extra_enchant_storage": "[界外附魔存储]",
 
 "modifier.miztinker.extraterrestrial_forces_create": "界外之力-机械动力",
 "modifier.miztinker.extraterrestrial_forces_create.flavor": "机械动力三大特色之 盾构机 机械手 无消耗烧东西",
@@ -842,6 +867,13 @@
 "modifier.miztinker.lightning_vortex_slash.flavor": "哼!想逃?",
 "modifier.miztinker.lightning_vortex_slash.description":"长按右键实现类似激流的突刺",
 
+"modifier.miztinker.sword_riding": "御剑",
+"modifier.miztinker.sword_riding.flavor": "白帝圣剑!御剑跟着我!",
+"modifier.miztinker.sword_riding.description":"长按右键10秒召唤一把御剑,御剑会跟随你并使用这把剑",
+"modifier.miztinker.sword_riding.too_many":"最多只能同时召唤%s把御剑",
+"entity.miztinker.sword_riding": "御剑",
+"entity.miztinker.sword_riding.named": "%s的%s的御剑",
+
 "modifier.miztinker.pot_of_avarice": "贪欲之壶",
 "modifier.miztinker.pot_of_avarice.flavor": "你给它的越多,它便回馈给你越多",
 "modifier.miztinker.pot_of_avarice.description":"将物品以物品栏右键的方式给予他,每给予1组,下一次击杀生物或者挖掘方块便会触发对应等级的抢夺or时运",
@@ -867,12 +899,12 @@
 
 "modifier.miztinker.color": "染上你的颜色",
 "modifier.miztinker.color.flavor": "好想告诉你我喜欢你",
-"modifier.miztinker.color.description": "攻击时根据目标生物的纹理为你的工具汲取色彩",
+"modifier.miztinker.color.description": "下蹲攻击时根据目标生物的纹理为你的工具汲取色彩",
 "tooltip.miztinker.rgb_values": "染上你的颜色 ",
 
 "modifier.miztinker.color1": "色彩",
 "modifier.miztinker.color1.flavor": "生命之色涡旋流转",
-"modifier.miztinker.color1.description": " 根据色彩提供效果： \n 越红：造成的切割伤害越多。 \n 越绿：提供的生命汲取越多。 \n 越蓝：造成的护甲反噬越多。",
+"modifier.miztinker.color1.description": " 根据色彩提供效果： \n 越红：造成的切断伤害越多。 \n 越绿：提供的生命汲取越多。 \n 越蓝：造成的百分比伤害越多。",
 
 "modifier.miztinker.chaining": "连锁化",
 "modifier.miztinker.chaining.flavor": "c1交闪c2灰流丽c3墓穴的指名者c4抹杀的指名者",
@@ -910,6 +942,10 @@
 "modifier.miztinker.longer": "更长",
 "modifier.miztinker.longer.flavor": "字面意思",
 "modifier.miztinker.longer.description":"增长你的装备",
+
+"modifier.miztinker.bigger": "更大",
+"modifier.miztinker.bigger.flavor": "字面意思",
+"modifier.miztinker.bigger.description":"增大你的装备",
 
 "modifier.miztinker.kingdom_cum": "Kingdom Cum",
 "modifier.miztinker.kingdom_cum.flavor": "its my kingdom cum",
@@ -1084,6 +1120,55 @@
 "modifier.miztinker.crystallization.flavor": "水晶之速，必有得失",
 "modifier.miztinker.crystallization.description":"穿戴盔甲时增加攻击速度，但下降护甲数值",
 
+"modifier.miztinker.chlorophyte": "叶绿",
+"modifier.miztinker.chlorophyte.flavor": "虽然不是子弹,但也可以用",
+"modifier.miztinker.chlorophyte.description": "射出的弹射物拥有追踪效果",
+
+"modifier.miztinker.slot_machine": "老虎机",
+"entity.miztinker.slot_machine_gold": "金化掉落物",
+"modifier.miztinker.slot_machine.flavor": "四叶草深渊",
+"modifier.miztinker.slot_machine.description": "每3级抽取并永久保存一组三符号,根据不同数量的符号实现不同的效果",
+"tooltip.miztinker.slot_machine.result": "[老虎机：%1$s，%2$s，%3$s]：（%4$s）",
+"tooltip.miztinker.slot_machine.join": "%1$s，%2$s",
+"tooltip.miztinker.slot_machine.pending": "[老虎机：等待开奖]",
+"tooltip.miztinker.slot_machine.none": "无效果",
+"tooltip.miztinker.slot_machine.symbol.cherry": "樱桃",
+"tooltip.miztinker.slot_machine.symbol.lemon": "柠檬",
+"tooltip.miztinker.slot_machine.symbol.clover": "四叶草",
+"tooltip.miztinker.slot_machine.symbol.bell": "铃铛",
+"tooltip.miztinker.slot_machine.symbol.diamond": "钻石",
+"tooltip.miztinker.slot_machine.symbol.treasure": "财宝",
+"tooltip.miztinker.slot_machine.symbol.seven": "7",
+"tooltip.miztinker.slot_machine.symbol.six": "6",
+"tooltip.miztinker.slot_machine.effect.cherry.1": "每t回血1，命中回血1",
+"tooltip.miztinker.slot_machine.effect.cherry.2": "每t回血10，命中回血10",
+"tooltip.miztinker.slot_machine.effect.cherry.3": "每t回血100，命中回血10%最大生命",
+"tooltip.miztinker.slot_machine.effect.lemon.1": "命中+50经验",
+"tooltip.miztinker.slot_machine.effect.lemon.2": "命中+200经验",
+"tooltip.miztinker.slot_machine.effect.lemon.3": "命中+100级经验",
+"tooltip.miztinker.slot_machine.effect.clover": "抢夺/时运%1$s级",
+"tooltip.miztinker.slot_machine.effect.bell": "受击反噬%1$s%%最大生命",
+"tooltip.miztinker.slot_machine.effect.diamond.1": "免疫≤10%最大生命的伤害",
+"tooltip.miztinker.slot_machine.effect.diamond.2": "免疫≤50%最大生命的伤害",
+"tooltip.miztinker.slot_machine.effect.diamond.3": "免疫＜10000%最大生命的伤害",
+"tooltip.miztinker.slot_machine.effect.treasure": "%1$s%%金化秒杀",
+"tooltip.miztinker.slot_machine.effect.seven": "%1$s倍伤害",
+"tooltip.miztinker.slot_machine.effect.six": "销毁工具",
+"message.miztinker.slot_machine.destroyed": "老虎机：666，工具已销毁",
+
+"modifier.miztinker.meteorite_power_defense": "陨星之力·防御",
+"modifier.miztinker.meteorite_power_defense.flavor": "来自陨星的潜能",
+"modifier.miztinker.meteorite_power_defense.description": "每级增加1个防御槽",
+"modifier.miztinker.meteorite_power_upgrades": "陨星之力·升级",
+"modifier.miztinker.meteorite_power_upgrades.flavor": "来自陨星的潜能",
+"modifier.miztinker.meteorite_power_upgrades.description": "每级增加1个升级槽",
+"modifier.miztinker.meteorite_power_souls": "陨星之力·灵魂",
+"modifier.miztinker.meteorite_power_souls.flavor": "来自陨星的潜能",
+"modifier.miztinker.meteorite_power_souls.description": "每级增加1个灵魂槽",
+"modifier.miztinker.meteorite_power_abilities": "陨星之力·能力",
+"modifier.miztinker.meteorite_power_abilities.flavor": "来自陨星的潜能",
+"modifier.miztinker.meteorite_power_abilities.description": "每级增加1个能力槽",
+
 
 
 
@@ -1252,7 +1337,7 @@
   "material.miztinker.alpha_polymer.flavor": "由更高级的寄生虫组织聚会合成",
   "material.miztinker.alpha_polymer.encyclopedia": "拥有控制生物情绪的能力",
 
-  "material.miztinker.tooth_steel": "牙钢",
+  "material.miztinker.": "牙钢",
   "material.miztinker.tooth_steel.flavor": "当把寄生虫坚硬的牙齿镶嵌到钢铁上",
   "material.miztinker.tooth_steel.encyclopedia": "锋利而坚硬的牙齿为你带来强力的攻击与防御",
 
@@ -1404,6 +1489,10 @@
   "material.miztinker.yorunina.encyclopedia": "现在谁想要喝奶奶啊",
 
 
+"material.miztinker.slot_machine": "老虎机",
+"material.miztinker.slot_machine.flavor": "再来一次,一定能赢!",
+"material.miztinker.slot_machine.encyclopedia": "老实玩匠魂,很枯燥吧",
+
 
 
 
@@ -1411,6 +1500,10 @@
   "dimension.miztinker.diamond_continent": "钻石大陆",
 
 
+
+  "block.miztinker.meteorite_core": "陨石之核",
+  "structure.miztinker.meteorite_crater": "陨石坑",
+  "tooltip.miztinker.meteorite_core": "§5由多种次元的类陨石物聚合而来",
 
   "block.miztinker.nether_reactor": "下界反应核",
   "miztinker.nether_reactor.error.no_dimension": "§c[下界反应核] 目标维度不存在，已紧急遣返至重生点！",
@@ -1530,6 +1623,8 @@
   "item.miztinker.imitation_apocalyptium": "仿制神灵金",
   "tooltip.miztinker.imitation_apocalyptium":"§b传说中的金属,只是好像哪里不一样?",
 
+  "item.miztinker.slot_machine": "老虎机",
+
   "item.miztinker.copper_teeth": "铜牙",
 
   "item.miztinker.reinforcement_old": "原始回归-耐久强化大板",
@@ -1627,10 +1722,10 @@
   "item.miztinker.mega_big_iron_ingot": "超级极巨化铁锭",
 
   "item.miztinker.smeltery_increase_production": "冶炼炉倍矿器",
-  "tooltip.miztinker.smeltery_increase_production": "§b冶炼得到的矿物倍率x2,每个冶炼炉仅生效一次",
+  "tooltip.miztinker.smeltery_increase_production": "§b冶炼得到的矿物倍率+2",
 
   "item.miztinker.smeltery_increase_production_pro1": "一重压缩冶炼炉倍矿器",
-  "tooltip.miztinker.smeltery_increase_production_pro1": "§b冶炼得到的矿物倍率x4,每个冶炼炉仅生效一次",
+  "tooltip.miztinker.smeltery_increase_production_pro1": "§b冶炼得到的矿物倍率+4",
 
   "item.miztinker.smeltery_increase_production_pro2": "二重压缩压缩冶炼炉倍矿器",
   "tooltip.miztinker.smeltery_increase_production_pro2": "§b冶炼得到的矿物倍率+8",
@@ -1828,6 +1923,21 @@
   "item.miztinker.lollipop": "棒棒糖",
   "item.miztinker.lollipop.description": "一种猪猪侠最爱的匠魂工具，可以吃哦",
 
+  "entity.miztinker.tinker_gun_mount": "匠魂枪架",
+  "item.miztinker.tinker_gun_mount": "匠魂枪架",
+  "item.miztinker.tinker_gun_mount.description": "右键地面放置,持匠魂枪右键安装 空手右键进入趴卧射击状态,可转动视角瞄准,潜行退出 射击时临时叠加枪架的数值与特性,后坐力归零",
+  "item.miztinker.tinker_gun_mount.left_leg": "左支脚（枪柄）",
+  "item.miztinker.tinker_gun_mount.right_leg": "右支脚（枪柄）",
+  "item.miztinker.tinker_gun_mount.top": "顶端（枪管）",
+  "message.miztinker.tinker_gun_mount.broken": "枪械或枪架已损坏，请先修复。",
+
+  "item.miztinker.tinker_watch": "匠魂手表",
+  "item.miztinker.tinker_watch.description": "由大板与坚韧套环组成的小型武器。持有时佩戴在对应手腕，可主手左键或副手右键拳击。",
+
+  "item.miztinker.moms_knife": "妈妈的菜刀",
+  "tool_stat.miztinker.moms_knife_count": "投掷菜刀数量：%s",
+  "item.miztinker.moms_knife.description": "左键蓄力后掷出,持有时,飞出与回收路径都会持续切割敌人",
+
   "item.miztinker.old_sword": "1.8剑",
   "item.miztinker.old_sword.description": "来自1.8更加遥远的遗产,拥有很高的攻速,让你攻击不再有攻击冷却,还还原了1.8的右键格挡减伤机制",
 
@@ -1860,5 +1970,18 @@
   "item.miztinker.tooltip.murasama10": "拥有狩猎神祇的力量，迎接你的命定之死",
   "item.miztinker.tooltip.murasama11": "捐赠者物品·lost in tianyi",
 
-  "key.miztinker.key": "鬼妖村正特殊技能"
+  "key.miztinker.key": "鬼妖村正特殊技能",
+
+  "jei.miztinker.rainbow_mixing.title": "冶炼炉混合",
+  "jei.miztinker.rainbow_mixing.inputs": "任意 %s 种不同流体",
+  "jei.miztinker.rainbow_mixing.placeholder": "?",
+  "jei.miztinker.rainbow_mixing.amount": "%s mB",
+  "jei.miztinker.rainbow_mixing.any_fluid": "任意流体",
+  "jei.miztinker.rainbow_mixing.distinct": "在冶炼炉内同时容纳至少 %s 种不同流体",
+  "jei.miztinker.rainbow_mixing.no_fixed_amount": "每种流体任意量均可满足条件",
+  "jei.miztinker.rainbow_mixing.consumes_all": "消耗炉内全部流体",
+  "entity.miztinker.laser_beam": "客户端光束",
+  "commands.miztinker.laser.preview": "已显示客户端光束，持续10秒；重复预览可更新参数。",
+  "commands.miztinker.laser.invalid_color": "颜色请填写6位RGB十六进制，例如40FF40。",
+  "commands.miztinker.laser.cleared": "已清除客户端光束。"
 }

@@ -1,5 +1,67 @@
 {
   "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/diamond"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/gold"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/iron"
+      }
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:scorched_soul_glass_pane"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "minecraft:coals"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/netherite_scrap"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/quartz"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/lapis"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/emerald"
+      }
+    }
+  ],
   "category": "misc",
   "pattern": [
     "abc",
@@ -7,15 +69,36 @@
     "ghi"
   ],
   "key": {
-    "a": { "tag": "forge:gems/diamond" },
-    "b": { "tag": "forge:ingots/gold" },
-    "c": { "tag": "forge:ingots/iron" },
-    "d": { "item": "tconstruct:scorched_soul_glass_pane" },
-    "e": { "tag": "minecraft:coals" },
-    "f": { "tag": "forge:ingots/netherite_scrap" },
-    "g": { "tag": "forge:gems/quartz" },
-    "h": { "tag": "forge:gems/lapis" },
-    "i": { "tag": "forge:gems/emerald" }
+    "a": {
+      "tag": "forge:gems/diamond"
+    },
+    "b": {
+      "tag": "forge:ingots/gold"
+    },
+    "c": {
+      "tag": "forge:ingots/iron"
+    },
+    "d": {
+      "item": "tconstruct:scorched_soul_glass_pane"
+    },
+    "e": {
+      "tag": "minecraft:coals"
+    },
+    "f": {
+      "tag": "forge:ingots/netherite_scrap"
+    },
+    "g": {
+      "tag": "forge:gems/quartz"
+    },
+    "h": {
+      "tag": "forge:gems/lapis"
+    },
+    "i": {
+      "tag": "forge:gems/emerald"
+    }
   },
-  "result": { "item": "miztinker:lens_soul_the_miner", "count": 1 }
+  "result": {
+    "item": "miztinker:lens_soul_the_miner",
+    "count": 1
+  }
 }

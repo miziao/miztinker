@@ -1,8 +1,10 @@
 package com.mizi.miztinker.modifier.modifiers;
 
+import com.mizi.miztinker.util.LaserBeamStyle;
+import com.mizi.miztinker.util.LaserBeams;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -15,7 +17,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3f;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InteractionSource;
@@ -26,7 +27,6 @@ import slimeknights.tconstruct.library.tools.helper.ToolDamageUtil;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 import java.util.List;
-import java.util.Random;
 
 public class Bfg2000 extends NoLevelsModifier implements GeneralInteractionModifierHook {
 
@@ -34,11 +34,14 @@ public class Bfg2000 extends NoLevelsModifier implements GeneralInteractionModif
     private static final float LASER_LENGTH = 90.0f;
     private static final double STEP = 0.5;
     private static final float DAMAGE_PER_HIT = 20.0f;
+    private static final LaserBeamStyle[] LASER_LAYERS = {
+            new LaserBeamStyle(0x38FF0A, 0.75F, 0.2F, 4).withFadeOut(10),
+            new LaserBeamStyle(0xA5FF48, 0.9F, 0.13F, 3).withFadeOut(10),
+            new LaserBeamStyle(0xE9FFD4, 1, 0.065F, 2).withFadeOut(10)
+    };
 
     private static final String KEY_BROKEN = "modifier.miztinker.bfg2000.broken";
     private static final String KEY_NO_ENERGY = "modifier.miztinker.bfg2000.no_energy";
-
-    private final Random random = new Random();
 
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
@@ -69,20 +72,21 @@ public class Bfg2000 extends NoLevelsModifier implements GeneralInteractionModif
 
         ToolDamageUtil.damage(tool, DURABILITY_LOSS, player, stack);
 
-        if (!level.isClientSide) {
-            shootLaserServer(level, player);
+        if (level instanceof ServerLevel serverLevel) {
+            shootLaserServer(serverLevel, player);
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.8f, 1.2f);
-        } else {
-            shootLaserClient(level, player);
         }
 
         return InteractionResult.SUCCESS;
     }
 
-    private void shootLaserServer(Level level, Player player) {
+    private void shootLaserServer(ServerLevel level, Player player) {
         Vec3 start = player.getEyePosition().add(player.getLookAngle().scale(1.2));
         Vec3 look = player.getLookAngle().normalize();
+        for (LaserBeamStyle style : LASER_LAYERS) {
+            LaserBeams.show(level, start, start.add(look.scale(LASER_LENGTH)), style, 20);
+        }
 
         for (double d = 0; d < LASER_LENGTH; d += STEP) {
             Vec3 current = start.add(look.scale(d));
@@ -92,7 +96,7 @@ public class Bfg2000 extends NoLevelsModifier implements GeneralInteractionModif
 
             List<Entity> entities = level.getEntities(player, hitbox);
             for (Entity entity : entities) {
-                if (entity instanceof LivingEntity living && entity.isAlive()) {
+                if (entity instanceof LivingEntity living && LaserBeams.canHit(living)) {
                     living.invulnerableTime = 0;
                     living.hurt(level.damageSources().playerAttack(player), DAMAGE_PER_HIT);
                     living.invulnerableTime = 0;
@@ -118,26 +122,4 @@ public class Bfg2000 extends NoLevelsModifier implements GeneralInteractionModif
         }
     }
 
-    private void shootLaserClient(Level level, Player player) {
-        Vec3 start = player.getEyePosition().add(player.getLookAngle().scale(1.2));
-        Vec3 look = player.getLookAngle().normalize();
-
-        int steps = (int) (LASER_LENGTH / STEP);
-        for (int i = 0; i < steps; i++) {
-            Vec3 basePos = start.add(look.scale(i * STEP));
-
-            for (int j = 0; j < 3; j++) {
-                double offsetX = (random.nextDouble() - 0.5) * 0.15;
-                double offsetY = (random.nextDouble() - 0.5) * 0.15;
-                double offsetZ = (random.nextDouble() - 0.5) * 0.15;
-
-                DustParticleOptions particle = new DustParticleOptions(new Vector3f(0.1f, 1.0f, 0.1f), 1.5f);
-                level.addParticle(particle,
-                        basePos.x + offsetX,
-                        basePos.y + offsetY,
-                        basePos.z + offsetZ,
-                        0, 0, 0);
-            }
-        }
-    }
 }

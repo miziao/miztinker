@@ -1,0 +1,35 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "item": "minecraft:oak_leaves",
+      "amount_needed": 32
+    },
+    {
+      "item": "minecraft:azalea_leaves",
+      "amount_needed": 32
+    },
+    {
+      "item": "minecraft:mangrove_leaves",
+      "amount_needed": 32
+    },
+    {
+      "item": "tconstruct:earth_slime_leaves",
+      "amount_needed": 32
+    },
+    {
+      "item": "minecraft:nether_star"
+    }
+  ],
+  "result": "miztinker:chlorophyte",
+  "slots": {
+    "upgrades": 1
+  },
+  "level": {
+    "max": 5
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable/ranged/launcher"
+  }
+}

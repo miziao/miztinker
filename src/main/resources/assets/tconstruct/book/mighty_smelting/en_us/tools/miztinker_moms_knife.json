@@ -1,0 +1,16 @@
+{
+  "tool": "miztinker:moms_knife",
+  "text": [
+    {
+      "text": "$(item.miztinker.moms_knife.description)$"
+    }
+  ],
+  "properties": [
+    "+3 攻击力",
+    "1.6 攻击速度",
+    "+10 格挡值",
+    "110% 耐久系数",
+    "50% 挖掘速度系数",
+    "横扫攻击"
+  ]
+}

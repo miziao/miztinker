@@ -26,7 +26,6 @@ public abstract class MinecraftMixin {
     @Shadow
     public int rightClickDelay;
 
-    @Shadow public abstract void setScreen(@Nullable Screen p_91153_);
     @Shadow protected abstract void handleKeybinds();
 
     @Inject(method = "tick", at = @At("HEAD"), cancellable = true)

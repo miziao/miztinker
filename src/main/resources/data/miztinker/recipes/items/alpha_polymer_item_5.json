@@ -1,7 +1,19 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "abominations_infection"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "abominations_infection:parasite_slayer"
+    }
+  ],
   "ingredients": [
-    { "item": "abominations_infection:parasite_slayer" }
+    {
+      "item": "abominations_infection:parasite_slayer"
+    }
   ],
   "result": {
     "item": "miztinker:alpha_polymer_item",

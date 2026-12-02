@@ -1,4 +1,30 @@
 {
+  "condition": {
+    "type": "forge:and",
+    "values": [
+      {
+        "type": "forge:not",
+        "value": {
+          "type": "forge:tag_empty",
+          "tag": "forge:gems/diamond"
+        }
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "type": "forge:tag_empty",
+          "tag": "forge:crops/carrot"
+        }
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "type": "forge:tag_empty",
+          "tag": "forge:crops/potato"
+        }
+      }
+    ]
+  },
   "craftable": true,
   "tier": 5,
   "sortOrder": 0,

@@ -1,0 +1,157 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "left_leg": "miztinker:tcon_gun/tinker_gun_mount/left_leg",
+    "particle": "miztinker:tcon_gun/tinker_gun_mount/left_leg"
+  },
+  "elements": [
+    {
+      "name": "left_leg",
+      "from": [
+        6,
+        0.8,
+        7
+      ],
+      "to": [
+        8,
+        10.8,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            13,
+            6,
+            15
+          ],
+          "texture": "#left_leg"
+        },
+        "south": {
+          "uv": [
+            1,
+            13,
+            6,
+            15
+          ],
+          "texture": "#left_leg"
+        },
+        "east": {
+          "uv": [
+            1,
+            13,
+            6,
+            15
+          ],
+          "texture": "#left_leg"
+        },
+        "west": {
+          "uv": [
+            1,
+            13,
+            6,
+            15
+          ],
+          "texture": "#left_leg"
+        },
+        "up": {
+          "uv": [
+            1,
+            13,
+            6,
+            15
+          ],
+          "texture": "#left_leg"
+        },
+        "down": {
+          "uv": [
+            1,
+            13,
+            6,
+            15
+          ],
+          "texture": "#left_leg"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7,
+          10.8,
+          8
+        ],
+        "axis": "z",
+        "angle": -22.5,
+        "rescale": false
+      }
+    },
+    {
+      "name": "left_foot",
+      "from": [
+        1,
+        0,
+        5
+      ],
+      "to": [
+        5.5,
+        1.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            13,
+            6,
+            15
+          ],
+          "texture": "#left_leg"
+        },
+        "south": {
+          "uv": [
+            1,
+            13,
+            6,
+            15
+          ],
+          "texture": "#left_leg"
+        },
+        "east": {
+          "uv": [
+            1,
+            13,
+            6,
+            15
+          ],
+          "texture": "#left_leg"
+        },
+        "west": {
+          "uv": [
+            1,
+            13,
+            6,
+            15
+          ],
+          "texture": "#left_leg"
+        },
+        "up": {
+          "uv": [
+            1,
+            13,
+            6,
+            15
+          ],
+          "texture": "#left_leg"
+        },
+        "down": {
+          "uv": [
+            1,
+            13,
+            6,
+            15
+          ],
+          "texture": "#left_leg"
+        }
+      }
+    }
+  ]
+}

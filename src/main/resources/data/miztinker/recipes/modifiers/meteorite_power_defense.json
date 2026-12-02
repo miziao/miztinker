@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": false,
+  "inputs": [
+    { "item": "miztinker:meteorite_core" },
+    { "item": "minecraft:slime_block" }
+  ],
+  "result": "miztinker:meteorite_power_defense",
+  "tools": {
+    "tag": "tconstruct:modifiable"
+  }
+}

@@ -1,6 +1,19 @@
 {
-    "craftable": true,
-    "tier": 4,
-    "sortOrder": 1,
-    "hidden": false
+  "condition": {
+    "type": "forge:and",
+    "values": [
+      {
+        "type": "forge:mod_loaded",
+        "modid": "iceandfire"
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "iceandfire:dragonbone"
+      }
+    ]
+  },
+  "craftable": true,
+  "tier": 4,
+  "sortOrder": 1,
+  "hidden": false
 }

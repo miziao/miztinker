@@ -1,5 +1,6 @@
 {
   "values": [
+    "miztinker:meteorite_core",
     "miztinker:nether_reactor",
     "miztinker:harcadium_ore",
     "miztinker:harcadium_ore_end_stone",
@@ -7,6 +8,11 @@
     "miztinker:smeltery_increase_production_pro1",
     "miztinker:smeltery_increase_production_pro2",
     "miztinker:tinker_lantern",
+    "miztinker:eternal_fuel_module",
+    "miztinker:scorched_separator",
+    "miztinker:seared_alloy_retarder",
+    "miztinker:tinker_electricity_module",
+    "miztinker:nutrient_solution_module",
     "miztinker:reinforced_seared_brick",
     "miztinker:maimai_full"
   ]

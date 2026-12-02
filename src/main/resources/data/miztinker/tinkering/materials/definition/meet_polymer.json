@@ -1,6 +1,23 @@
 {
-    "craftable": true,
-    "tier": 3,
-    "sortOrder": 1,
-    "hidden": false
+  "condition": {
+    "type": "forge:and",
+    "values": [
+      {
+        "type": "forge:mod_loaded",
+        "modid": "abominations_infection"
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "abominations_infection:putrid_meat"
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "abominations_infection:infected_putrid_flesh"
+      }
+    ]
+  },
+  "craftable": true,
+  "tier": 3,
+  "sortOrder": 1,
+  "hidden": false
 }

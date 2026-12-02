@@ -1,13 +1,22 @@
 {
-  "type":"tconstruct:melting",
-  "ingredient":{
-    "item":"craziness_awakened:ultimate_ingot"
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "craziness_awakened:ultimate_ingot"
   },
   "temperature": 3500,
   "time": 100,
-  "result":
-  {
+  "result": {
     "fluid": "miztinker:molten_ultimate",
     "amount": 90
-  }
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "craziness_awakened"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "craziness_awakened:ultimate_ingot"
+    }
+  ]
 }

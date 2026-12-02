@@ -1,0 +1,21 @@
+{
+  "tool": "miztinker:soulization_boots",
+  "text": [
+    {
+      "text": "$(item.miztinker.soulization_armor.description)$"
+    },
+    {
+      "text": "拥有“$(modifier.miztinker.soulization)$”专属强化。",
+      "paragraph": true
+    }
+  ],
+  "properties": [
+    "+100 耐久",
+    "+2 护甲值",
+    "50% 耐久系数",
+    "50% 护甲系数",
+    "1 防御槽",
+    "1 升级槽",
+    "自带 $(modifier.miztinker.soulization_armor)$"
+  ]
+}

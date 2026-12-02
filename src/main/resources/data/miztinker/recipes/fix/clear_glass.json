@@ -1,9 +1,15 @@
 {
   "type": "tconstruct:material",
   "ingredient": {
-  "item":"tconstruct:clear_glass"
+    "item": "tconstruct:clear_glass"
   },
   "value": 1,
   "needed": 1,
-  "material": "miztinker:clear_glass"
+  "material": "miztinker:clear_glass",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:clear_glass"
+    }
+  ]
 }

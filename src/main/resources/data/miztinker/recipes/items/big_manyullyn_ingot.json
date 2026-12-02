@@ -1,9 +1,19 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:manyullyn_ingot"
+    }
+  ],
   "category": "misc",
   "ingredients": [
-    { "item": "tconstruct:manyullyn_ingot" },
-    { "item": "miztinker:dynamax_band" }
+    {
+      "item": "tconstruct:manyullyn_ingot"
+    },
+    {
+      "item": "miztinker:dynamax_band"
+    }
   ],
   "result": {
     "item": "miztinker:big_manyullyn_ingot",

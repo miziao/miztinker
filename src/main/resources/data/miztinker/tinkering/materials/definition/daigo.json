@@ -1,6 +1,47 @@
 {
-    "craftable": true,
-    "tier": 10,
-    "sortOrder": 1,
-    "hidden": false
+  "condition": {
+    "type": "forge:and",
+    "values": [
+      {
+        "type": "forge:mod_loaded",
+        "modid": "tconstruct"
+      },
+      {
+        "type": "forge:mod_loaded",
+        "modid": "iceandfire"
+      },
+      {
+        "type": "forge:mod_loaded",
+        "modid": "irons_spellbooks"
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "tconstruct:venombone"
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "iceandfire:dragonbone"
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "irons_spellbooks:frozen_bone"
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "tconstruct:necronium_bone"
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "tconstruct:necrotic_bone"
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "tconstruct:blazing_bone"
+      }
+    ]
+  },
+  "craftable": true,
+  "tier": 10,
+  "sortOrder": 1,
+  "hidden": false
 }

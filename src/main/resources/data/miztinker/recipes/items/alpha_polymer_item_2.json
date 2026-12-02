@@ -1,7 +1,19 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "abominations_infection"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "abominations_infection:great_eater_caparacee_armor_chestplate"
+    }
+  ],
   "ingredients": [
-    { "item": "abominations_infection:great_eater_caparacee_armor_chestplate" }
+    {
+      "item": "abominations_infection:great_eater_caparacee_armor_chestplate"
+    }
   ],
   "result": {
     "item": "miztinker:alpha_polymer_item",

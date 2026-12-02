@@ -3,23 +3,60 @@
   "recipes": [
     {
       "conditions": [
-        { "type": "forge:not", "value": { "type": "forge:tag_empty", "tag": "forge:ingots/ardite" } }
+        {
+          "type": "forge:not",
+          "value": {
+            "type": "forge:tag_empty",
+            "tag": "forge:ingots/ardite"
+          }
+        },
+        {
+          "type": "forge:not",
+          "value": {
+            "type": "forge:tag_empty",
+            "tag": "miztinker:chainmail"
+          }
+        }
       ],
       "recipe": {
         "type": "minecraft:crafting_shaped",
-        "pattern": ["abc", "def", "hig"],
+        "pattern": [
+          "abc",
+          "def",
+          "hig"
+        ],
         "key": {
-          "e": { "tag": "forge:ingots/ardite" },
-          "a": { "item": "minecraft:red_bed" },
-          "b": { "tag": "miztinker:chainmail" },
-          "c": { "item": "minecraft:crying_obsidian" },
-          "d": { "item": "minecraft:stonecutter" },
-          "f": { "item": "minecraft:beacon" },
-          "g": { "item": "minecraft:leather_horse_armor" },
-          "h": { "item": "minecraft:enchanted_golden_apple" },
-          "i": { "item": "miztinker:nether_reactor" }
+          "e": {
+            "tag": "forge:ingots/ardite"
+          },
+          "a": {
+            "item": "minecraft:red_bed"
+          },
+          "b": {
+            "tag": "miztinker:chainmail"
+          },
+          "c": {
+            "item": "minecraft:crying_obsidian"
+          },
+          "d": {
+            "item": "minecraft:stonecutter"
+          },
+          "f": {
+            "item": "minecraft:beacon"
+          },
+          "g": {
+            "item": "minecraft:leather_horse_armor"
+          },
+          "h": {
+            "item": "minecraft:enchanted_golden_apple"
+          },
+          "i": {
+            "item": "miztinker:nether_reactor"
+          }
         },
-        "result": { "item": "miztinker:mega_manyullyn_booster_energy" }
+        "result": {
+          "item": "miztinker:mega_manyullyn_booster_energy"
+        }
       }
     }
   ]

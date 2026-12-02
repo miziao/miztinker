@@ -1,6 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
-  "forge:conditions": [
+  "conditions": [
     {
       "type": "forge:mod_loaded",
       "modid": "tconstruct"
@@ -12,6 +12,30 @@
     {
       "type": "forge:mod_loaded",
       "modid": "irons_spellbooks"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:venombone"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "iceandfire:dragonbone"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "irons_spellbooks:frozen_bone"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:necronium_bone"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:necrotic_bone"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:blazing_bone"
     }
   ],
   "pattern": [

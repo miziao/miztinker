@@ -2,6 +2,7 @@ package com.mizi.miztinker.mixins;
 
 import com.mizi.miztinker.util.IFuelModuleMiziHelper;
 import com.mizi.miztinker.util.SmelteryComponentHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.common.util.LazyOptional;
@@ -37,8 +38,12 @@ public abstract class FuelModuleMixin implements IFuelModuleMiziHelper {
     @Unique private static final int MIZI_TEMPERATURE = 2;
     @Unique private static final int MIZI_RATE = 3;
     @Unique private static final int MIZI_SYNC_INTERVAL = 5;
+    @Unique private static final String MIZI_TAG_FUEL_QUALITY = "miziFuelQuality";
+    @Unique private static final String MIZI_TAG_ETERNAL_FUEL = "miziEternalFuel";
 
     @Unique private long mizi$lastClientSync = Long.MIN_VALUE;
+    @Unique private boolean mizi$serverHasEternalFuel;
+    @Unique private boolean mizi$clientHasEternalFuel;
 
     @Override
     public MeltingFuel mizi$getLiveRecipe() {
@@ -52,8 +57,10 @@ public abstract class FuelModuleMixin implements IFuelModuleMiziHelper {
     )
     private void mizi$tryEternalLiquidFuel(IFluidHandler handler, boolean consume, CallbackInfoReturnable<Integer> cir) {
         if (!mizi$isEternalActive()) {
+            this.mizi$serverHasEternalFuel = false;
             return;
         }
+        this.mizi$serverHasEternalFuel = true;
 
         MeltingFuel recipe = mizi$getRecipeFromHandler(handler);
         if (recipe == null) {
@@ -75,20 +82,21 @@ public abstract class FuelModuleMixin implements IFuelModuleMiziHelper {
     @Inject(method = "decreaseFuel(I)V", at = @At("RETURN"))
     private void mizi$keepEternalFuelFull(int amount, CallbackInfo ci) {
         if (mizi$refreshEternalFuel()) {
+            mizi$fillFuelAnimation();
             mizi$markFuelChanged();
         }
     }
 
     @Inject(method = "getFuel()I", at = @At("HEAD"), cancellable = true)
     private void mizi$getVisibleFuel(CallbackInfoReturnable<Integer> cir) {
-        if (mizi$refreshEternalFuel()) {
+        if (mizi$refreshEternalFuel() || mizi$clientHasEternalFuel) {
             cir.setReturnValue(mizi$getFullFuelValue());
         }
     }
 
     @Inject(method = "getFuelQuality()I", at = @At("HEAD"), cancellable = true)
     private void mizi$getVisibleFuelQuality(CallbackInfoReturnable<Integer> cir) {
-        if (mizi$refreshEternalFuel()) {
+        if (mizi$refreshEternalFuel() || mizi$clientHasEternalFuel) {
             cir.setReturnValue(mizi$getFullFuelValue());
         }
     }
@@ -151,8 +159,39 @@ public abstract class FuelModuleMixin implements IFuelModuleMiziHelper {
 
         int capacity = Math.max(1, handler.getTankCapacity(0));
         FluidStack displayFluid = fluid.copy();
-        displayFluid.setAmount(Math.max(displayFluid.getAmount(), capacity));
         cir.setReturnValue(FuelModule.FuelInfo.of(displayFluid, capacity, this.temperature));
+    }
+
+    @Inject(method = "writeToTag", at = @At("HEAD"))
+    private void mizi$refreshBeforeWritingFuelTag(CompoundTag tag, CallbackInfoReturnable<CompoundTag> cir) {
+        if (this.mizi$serverHasEternalFuel) {
+            mizi$fillFuelAnimation();
+        }
+    }
+
+    @Inject(method = "writeToTag", at = @At("RETURN"))
+    private void mizi$writeFuelQualityToTag(CompoundTag tag, CallbackInfoReturnable<CompoundTag> cir) {
+        CompoundTag result = cir.getReturnValue();
+        if (this.fuelQuality > 0) {
+            result.putInt(MIZI_TAG_FUEL_QUALITY, this.fuelQuality);
+        }
+        if (this.mizi$serverHasEternalFuel && this.temperature > 0 && this.rate > 0) {
+            mizi$fillFuelAnimation();
+            result.putBoolean(MIZI_TAG_ETERNAL_FUEL, true);
+        }
+    }
+
+    @Inject(method = "readFromTag", at = @At("RETURN"))
+    private void mizi$readFuelQualityFromTag(CompoundTag tag, CallbackInfo ci) {
+        this.mizi$clientHasEternalFuel = tag.getBoolean(MIZI_TAG_ETERNAL_FUEL);
+        if (tag.contains(MIZI_TAG_FUEL_QUALITY, CompoundTag.TAG_ANY_NUMERIC)) {
+            this.fuelQuality = tag.getInt(MIZI_TAG_FUEL_QUALITY);
+        } else if (this.fuel > 0 && this.fuelQuality <= 0) {
+            this.fuelQuality = this.fuel;
+        }
+        if (this.mizi$clientHasEternalFuel && this.fuel > 0 && this.fuelQuality > 0) {
+            mizi$fillFuelAnimation();
+        }
     }
 
     @Inject(
@@ -162,7 +201,7 @@ public abstract class FuelModuleMixin implements IFuelModuleMiziHelper {
             remap = true
     )
     private void mizi$getSyncedEternalFuelData(int index, CallbackInfoReturnable<Integer> cir) {
-        if (!mizi$refreshEternalFuel()) {
+        if (!mizi$refreshEternalFuel() && !mizi$clientHasEternalFuel) {
             return;
         }
 
@@ -178,8 +217,10 @@ public abstract class FuelModuleMixin implements IFuelModuleMiziHelper {
     @Unique
     private boolean mizi$refreshEternalFuel() {
         if (!mizi$isEternalActive()) {
+            this.mizi$serverHasEternalFuel = false;
             return false;
         }
+        this.mizi$serverHasEternalFuel = true;
 
         MeltingFuel recipe = mizi$getLiveRecipe();
         if (recipe != null) {
@@ -187,7 +228,17 @@ public abstract class FuelModuleMixin implements IFuelModuleMiziHelper {
             return true;
         }
 
-        return this.findFuel(false) > 0 && this.temperature > 0 && this.rate > 0;
+        if (this.findFuel(false) > 0 && this.temperature > 0 && this.rate > 0) {
+            mizi$fillFuelAnimation();
+            return true;
+        }
+
+        if (this.temperature > 0 && this.rate > 0 && (this.fuel > 0 || this.fuelQuality > 0)) {
+            mizi$fillFuelAnimation();
+            return true;
+        }
+
+        return false;
     }
 
     @Unique
@@ -232,6 +283,13 @@ public abstract class FuelModuleMixin implements IFuelModuleMiziHelper {
     }
 
     @Unique
+    private void mizi$fillFuelAnimation() {
+        int fullFuel = mizi$getFullFuelValue();
+        this.fuel = fullFuel;
+        this.fuelQuality = fullFuel;
+    }
+
+    @Unique
     private void mizi$markFuelChanged() {
         Level level = this.parent.getLevel();
         if (level == null || !level.isClientSide) {
@@ -261,6 +319,10 @@ public abstract class FuelModuleMixin implements IFuelModuleMiziHelper {
             this.fuelQuality = value;
         } else if (index == MIZI_FUEL_QUALITY && value > 0 && this.fuel <= 0) {
             this.fuel = value;
+        }
+
+        if (this.mizi$clientHasEternalFuel && value > 0 && (index == MIZI_FUEL || index == MIZI_FUEL_QUALITY)) {
+            mizi$fillFuelAnimation();
         }
     }
 }

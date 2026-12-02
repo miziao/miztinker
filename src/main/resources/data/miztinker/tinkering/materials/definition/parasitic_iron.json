@@ -1,6 +1,26 @@
 {
-    "craftable": true,
-    "tier": 4,
-    "sortOrder": 1,
-    "hidden": false
+  "condition": {
+    "type": "forge:and",
+    "values": [
+      {
+        "type": "forge:mod_loaded",
+        "modid": "abominations_infection"
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "abominations_infection:parasitic_worm_body"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "type": "forge:tag_empty",
+          "tag": "forge:ingots/iron"
+        }
+      }
+    ]
+  },
+  "craftable": true,
+  "tier": 4,
+  "sortOrder": 1,
+  "hidden": false
 }

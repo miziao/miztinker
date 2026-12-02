@@ -1,0 +1,15 @@
+{
+  "tool": "miztinker:lollipop",
+  "text": [
+    {
+      "text": "$(item.miztinker.lollipop.description)$"
+    }
+  ],
+  "properties": [
+    "+3.5 攻击力",
+    "2 攻击速度",
+    "2 能力槽",
+    "3 升级槽",
+    "自带 $(modifier.miztinker.tasty)$"
+  ]
+}

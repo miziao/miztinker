@@ -1,0 +1,18 @@
+{
+  "tool": "miztinker:broom",
+  "text": [
+    {
+      "text": "$(item.miztinker.broom.description)$"
+    }
+  ],
+  "properties": [
+    "+0.35 攻击力",
+    "0.5 攻击速度",
+    "50% 攻击力系数",
+    "70% 耐久系数",
+    "1 能力槽",
+    "4 升级槽",
+    "自带 $(modifier.miztinker.wizardflight)$",
+    "自带 $(modifier.tconstruct.pathing)$"
+  ]
+}

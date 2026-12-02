@@ -1,9 +1,37 @@
 {
   "type": "tconstruct:material",
   "ingredient": {
-  "item":"miztinker:dx_ingot"
+    "item": "miztinker:dx_ingot"
   },
   "value": 1,
   "needed": 1,
-  "material": "miztinker:derakkuma"
+  "material": "miztinker:derakkuma",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/steel"
+      }
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:steel_block"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:clear_glass_pane"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:clear_glass"
+    }
+  ]
 }

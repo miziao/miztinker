@@ -1,5 +1,37 @@
 {
   "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "tconstruct:seared_bricks"
+      }
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:ichor_slime_crystal"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:earth_slime_crystal"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:ender_slime_crystal"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:sky_slime_crystal"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:storage_blocks/redstone"
+      }
+    }
+  ],
   "category": "misc",
   "pattern": [
     "bad",

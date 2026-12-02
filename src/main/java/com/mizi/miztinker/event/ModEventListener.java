@@ -3,7 +3,9 @@ package com.mizi.miztinker.event;
 
 import com.mizi.miztinker.entity.MiztinkerEntityRegister;
 import com.mizi.miztinker.gui.hud.MurasamaHUD;
+import com.mizi.miztinker.renderer.MomsKnifeRenderer;
 import com.mizi.miztinker.renderer.ScabbardRenderer;
+import com.mizi.miztinker.renderer.SwordRidingRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -29,6 +31,8 @@ public class ModEventListener {
     static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(MiztinkerEntityRegister.scabbard_entity.get(), ScabbardRenderer::new);
         event.registerEntityRenderer(MiztinkerEntityRegister.ultimate_slash.get(), NoopRenderer::new);
+        event.registerEntityRenderer(MiztinkerEntityRegister.moms_knife.get(), MomsKnifeRenderer::new);
+        event.registerEntityRenderer(MiztinkerEntityRegister.sword_riding.get(), SwordRidingRenderer::new);
 
     }
 }

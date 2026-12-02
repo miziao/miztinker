@@ -1,5 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:storage_blocks/salt"
+      }
+    }
+  ],
   "category": "misc",
   "pattern": [
     "aaa",
@@ -7,7 +16,9 @@
     "   "
   ],
   "key": {
-    "a": { "tag": "forge:storage_blocks/salt" }
+    "a": {
+      "tag": "forge:storage_blocks/salt"
+    }
   },
   "result": {
     "item": "miztinker:salt_ingot",

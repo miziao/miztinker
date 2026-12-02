@@ -1,6 +1,25 @@
 {
-    "craftable": true,
-    "tier": 3,
-    "sortOrder": 1,
-    "hidden": false
+  "condition": {
+    "type": "forge:and",
+    "values": [
+      {
+        "type": "forge:not",
+        "value": {
+          "type": "forge:tag_empty",
+          "tag": "forge:ingots/iron"
+        }
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "type": "forge:tag_empty",
+          "tag": "forge:gems/diamond"
+        }
+      }
+    ]
+  },
+  "craftable": true,
+  "tier": 3,
+  "sortOrder": 1,
+  "hidden": false
 }

@@ -24,6 +24,15 @@ public class MiztinkerItems {
     // 注册物品的 DeferredRegister
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, miztinker.MODID);
 
+    public static final RegistryObject<Item> METEORITE_CORE_ITEM = ITEMS.register("meteorite_core",
+            () -> new BlockItem(MiztinkerBlocks.METEORITE_CORE.get(), new Item.Properties().rarity(Rarity.EPIC)) {
+                @Override
+                public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+                    super.appendHoverText(stack, level, tooltip, flag);
+                    tooltip.add(Component.translatable("tooltip.miztinker.meteorite_core"));
+                }
+            });
+
     // 超极巨化马玉灵
     public static final RegistryObject<Item> BIG_MANYULLYN_INGOT = ITEMS.register("big_manyullyn_ingot",
             () -> new Item(new Item.Properties()));
@@ -724,6 +733,9 @@ public class MiztinkerItems {
 
 
     public static final RegistryObject<Item> RAINBOW_MATERIAL = ITEMS.register("rainbow_material", RainbowMaterial::new);
+
+    public static final RegistryObject<Item> SLOT_MACHINE = ITEMS.register("slot_machine",
+            () -> new Item(new Item.Properties()));
 
     public static final RegistryObject<Item> REDENEVLOPEITEM = ITEMS.register("red_envelope", RedEnvelopeItem::new);
 

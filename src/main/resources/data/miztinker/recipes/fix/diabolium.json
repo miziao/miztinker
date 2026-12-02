@@ -1,9 +1,19 @@
 {
   "type": "tconstruct:material",
   "ingredient": {
-  "item":"fromtheshadows:diabolium_ingot"
+    "item": "fromtheshadows:diabolium_ingot"
   },
   "value": 1,
   "needed": 1,
-  "material": "miztinker:diabolium"
+  "material": "miztinker:diabolium",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "fromtheshadows"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "fromtheshadows:diabolium_ingot"
+    }
+  ]
 }

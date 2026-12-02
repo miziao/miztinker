@@ -1,5 +1,21 @@
 {
   "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "miztinker:chainmail"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/ruby"
+      }
+    }
+  ],
   "category": "misc",
   "pattern": [
     "abc",
@@ -7,15 +23,36 @@
     "hig"
   ],
   "key": {
-    "a": { "item": "minecraft:red_bed" },
-    "b": { "tag": "miztinker:chainmail" },
-    "c": { "item": "minecraft:crying_obsidian" },
-    "d": { "item": "minecraft:stonecutter" },
-    "e": { "tag": "forge:gems/ruby" },
-    "f": { "item": "minecraft:beacon" },
-    "g": { "item": "minecraft:leather_horse_armor" },
-    "h": { "item": "minecraft:enchanted_golden_apple" },
-    "i": { "item": "miztinker:nether_reactor" }
+    "a": {
+      "item": "minecraft:red_bed"
+    },
+    "b": {
+      "tag": "miztinker:chainmail"
+    },
+    "c": {
+      "item": "minecraft:crying_obsidian"
+    },
+    "d": {
+      "item": "minecraft:stonecutter"
+    },
+    "e": {
+      "tag": "forge:gems/ruby"
+    },
+    "f": {
+      "item": "minecraft:beacon"
+    },
+    "g": {
+      "item": "minecraft:leather_horse_armor"
+    },
+    "h": {
+      "item": "minecraft:enchanted_golden_apple"
+    },
+    "i": {
+      "item": "miztinker:nether_reactor"
+    }
   },
-  "result": { "item": "miztinker:primal_reversion_ruby", "count": 1 }
+  "result": {
+    "item": "miztinker:primal_reversion_ruby",
+    "count": 1
+  }
 }

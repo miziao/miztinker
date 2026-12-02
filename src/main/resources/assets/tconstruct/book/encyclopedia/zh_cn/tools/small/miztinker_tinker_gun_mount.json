@@ -1,0 +1,5 @@
+{
+  "tool": "miztinker:tinker_gun_mount",
+  "text": [ { "text": "$(item.miztinker.tinker_gun_mount.description)$" } ],
+  "properties": ["2 枪柄 + 1 枪管", "100% 部件属性与特性", "100% 耐久系数", "0 初始强化槽", "架设射击零后坐力", "双脚材料独立", "匠魂枪联动"]
+}

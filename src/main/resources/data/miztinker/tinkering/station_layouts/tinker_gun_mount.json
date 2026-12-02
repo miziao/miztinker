@@ -1,0 +1,10 @@
+{
+  "icon": { "item": "miztinker:tinker_gun_mount", "nbt": "{tic_display:1b,tic_materials:[\"tconstruct:ui_render#handle\",\"tconstruct:ui_render#extra\",\"tconstruct:ui_render#head\"]}" },
+  "input_slots": [
+    { "filter": { "item": "tconguns:gun_handle" }, "icon": "tconguns:gun_handle", "translation_key": "item.miztinker.tinker_gun_mount.left_leg", "x": 22, "y": 55 },
+    { "filter": { "item": "tconguns:gun_handle" }, "icon": "tconguns:gun_handle", "translation_key": "item.miztinker.tinker_gun_mount.right_leg", "x": 46, "y": 55 },
+    { "filter": { "item": "tconguns:barrel" }, "icon": "tconguns:barrel", "translation_key": "item.miztinker.tinker_gun_mount.top", "x": 34, "y": 31 }
+  ],
+  "sortIndex": 6,
+  "translation_key": "item.miztinker.tinker_gun_mount"
+}

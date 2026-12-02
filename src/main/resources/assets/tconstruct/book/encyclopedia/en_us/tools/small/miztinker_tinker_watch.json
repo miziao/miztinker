@@ -1,0 +1,11 @@
+{
+  "tool": "miztinker:tinker_watch",
+  "text": [ { "text": "$(item.miztinker.tinker_watch.description)$" } ],
+  "properties": [
+    "200% Attack Damage Multiplier",
+    "1.5 Attack Speed",
+    "200% Durability Multiplier",
+    "1 Ability Slot",
+    "3 Upgrade Slots"
+  ]
+}

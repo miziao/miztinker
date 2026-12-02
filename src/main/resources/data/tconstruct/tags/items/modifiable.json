@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "#tconstruct:modifiable/multipart",
+    "#tconstruct:modifiable/durability",
+    "#tconstruct:modifiable/melee",
+    "#tconstruct:modifiable/harvest",
+    "#tconstruct:modifiable/ranged",
+    "#tconstruct:modifiable/ammo",
+    "#tconstruct:modifiable/aoe",
+    "#tconstruct:modifiable/held",
+    "#tconstruct:modifiable/bonus_slots",
+    "miztinker:lollipop",
+    "miztinker:tinker_loli_pickaxe",
+    "miztinker:old_sword",
+    "miztinker:moms_knife",
+    "miztinker:broom",
+    "miztinker:murasama",
+    "miztinker:soulization_helmet",
+    "miztinker:soulization_chestplate",
+    "miztinker:soulization_leggings",
+    "miztinker:soulization_boots"
+  ]
+}

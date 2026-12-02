@@ -1,5 +1,19 @@
 {
   "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "iceandfire"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "iceandfire:dragonbone"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "iceandfire:weezer_blue_album"
+    }
+  ],
   "category": "misc",
   "pattern": [
     " b ",
@@ -7,8 +21,15 @@
     " b "
   ],
   "key": {
-    "b": { "item": "iceandfire:dragonbone" },
-    "c": { "item": "iceandfire:weezer_blue_album" }
+    "b": {
+      "item": "iceandfire:dragonbone"
+    },
+    "c": {
+      "item": "iceandfire:weezer_blue_album"
+    }
   },
-  "result": { "item": "miztinker:dragonbone_tibetan", "count": 4 }
+  "result": {
+    "item": "miztinker:dragonbone_tibetan",
+    "count": 4
+  }
 }

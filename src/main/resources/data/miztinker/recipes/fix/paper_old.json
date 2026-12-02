@@ -1,9 +1,39 @@
 {
   "type": "tconstruct:material",
   "ingredient": {
-  "item":"miztinker:paper_old"
+    "item": "miztinker:paper_old"
   },
   "value": 1,
   "needed": 1,
-  "material": "miztinker:paper_old"
+  "material": "miztinker:paper_old",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "miztinker:template"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "miztinker:chainmail"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/iron"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/diamond"
+      }
+    }
+  ]
 }

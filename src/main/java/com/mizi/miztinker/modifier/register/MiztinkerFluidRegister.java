@@ -49,14 +49,32 @@ public class MiztinkerFluidRegister {
         return object;
     }
 
+    private static FluidObject<ForgeFlowingFluid> registerDrink(String name, MapColor color) {
+        FluidType.Properties properties = FluidType.Properties.create()
+                .descriptionId("fluid." + miztinker.MODID + "." + name)
+                .density(1000).viscosity(1000).temperature(300)
+                .motionScale(0.014D).fallDistanceModifier(0F)
+                .canSwim(true).canDrown(true).canExtinguish(true)
+                .canHydrate(true).supportsBoating(true)
+                .pathType(BlockPathTypes.WATER).adjacentPathType(BlockPathTypes.WATER_BORDER)
+                .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)
+                .sound(SoundActions.FLUID_VAPORIZE, SoundEvents.FIRE_EXTINGUISH);
+        FluidObject<ForgeFlowingFluid> object = FLUIDS.register(name).type(properties).bucket()
+                .block(color, 0).slopeFindDistance(4).levelDecreasePerBlock(1)
+                .tickRate(5).explosionResistance(100).commonTag().flowing();
+        FLUID_MAP.put(object, false);
+        return object;
+    }
+
     public static final FluidObject<ForgeFlowingFluid> MOLTEN_ABYSS_SILVER = registerHotBurning(FLUIDS,"molten_abyss_silver",1500,4,18,4f,false);
 
     public static final FluidObject<ForgeFlowingFluid> MOLTEN_QIVIUM_NEW = registerHotBurning(FLUIDS,"molten_qivium_new",1500,4,18,4f,false);
 
     public static final FluidObject<ForgeFlowingFluid> MOLTEN_LAVIUM_NEW = registerHotBurning(FLUIDS,"molten_lavium_new",1500,4,18,4f,false);
 
-    public static final FluidObject<ForgeFlowingFluid> MOLTEN_BLACK = registerHotBurning(FLUIDS,"molten_black",1500,0,18,0f,false);
-    public static final FluidObject<ForgeFlowingFluid> MOLTEN_PINK = registerHotBurning(FLUIDS,"molten_pink",1500,0,18,0f,false);
+    public static final FluidObject<ForgeFlowingFluid> MOLTEN_BLACK = registerDrink("molten_black", MapColor.COLOR_BLACK);
+    public static final FluidObject<ForgeFlowingFluid> MOLTEN_PINK = registerDrink("molten_pink", MapColor.COLOR_PINK);
 
     public static final FluidObject<ForgeFlowingFluid> MOLTEN_RAVENOUS = registerHotBurning(FLUIDS,"molten_ravenous",1500,4,18,4f,false);
 

@@ -68,12 +68,14 @@ apply plugin: 'java'
 mixin {
     add sourceSets.main, 'miztinker.refmap.json'
     config 'miztinker.mixins.json'
+    config 'tcon_gun/mixins.json'
     debug.verbose = true
     debug.export = true
 }
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
+    flatDir { dirs 'lib' }
     maven { url = 'https://maven.aliyun.com/repository/central' }
     maven { url = 'https://maven.aliyun.com/repository/public' }
     maven { url = 'https://maven.aliyun.com/repository/gradle-plugin' }
@@ -95,9 +97,6 @@ dependencies {
 
     compileOnly 'org.projectlombok:lombok:1.18.36'
     annotationProcessor 'org.projectlombok:lombok:1.18.36'
-
-    testCompileOnly 'org.projectlombok:lombok:1.18.36'
-    testAnnotationProcessor 'org.projectlombok:lombok:1.18.36'
 
     implementation fg.deobf("curse.maven:yellowbrosss-extras-836959:5955721")
 
@@ -126,16 +125,20 @@ dependencies {
 
 
     //tic
-    implementation fg.deobf("curse.maven:mantle-74924:6819217")
+    // Mantle 1.11.104: https://www.curseforge.com/minecraft/mc-mods/mantle/files/7563777
+    // TConstruct 3.11.2.166 requires Mantle >= 1.11.97.
+    implementation fg.deobf("curse.maven:mantle-74924:7563777")
     implementation fg.deobf("curse.maven:tinkers-construct-74072:7449219")
 
     implementation fg.deobf("curse.maven:slashblade-resharped-1022428:7073488")
 
     implementation fg.deobf("curse.maven:curios-309927:6418456")
 
-    implementation fileTree("lib")
-
-    implementation fileTree("lib")
+    implementation fileTree(dir: 'lib', include: ['*.jar'], exclude: ['TconGun-*.jar'])
+    implementation fg.deobf('local.tconguns:TconGun:0.1.0')
+    // Tinkers Guns' required rendering library (development runtime only).
+    // https://www.curseforge.com/minecraft/mc-mods/too-many-tinkers/files/8300555
+    runtimeOnly fg.deobf('curse.maven:too-many-tinkers-1437457:8300555')
 
 
     implementation fg.deobf("curse.maven:prinegorerouse-1220777:6733132")

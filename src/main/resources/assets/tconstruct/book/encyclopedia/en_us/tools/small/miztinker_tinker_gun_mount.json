@@ -1,0 +1,9 @@
+{
+  "tool": "miztinker:tinker_gun_mount",
+  "text": [
+    { "text": "Assemble two gun handles as independent legs and one barrel as the top. Every part contributes its full stats and material traits. Use on the ground to place the mount; use a Tinkers gun on it to install that gun." },
+    { "text": "Use an installed mount with empty hands to aim while prone. Walking is locked; look around to aim and sneak to leave. Firing and reloading use the gun's own ammunition system, with the mount's stats and traits added temporarily. Mounted firing has zero recoil; leaving restores the gun's normal recoil." },
+    { "text": "Sneak-use with empty hands to drop the installed gun, then repeat to recover the mount. Health follows remaining durability. At zero health it drops as a repairable broken tool, with its gun dropped separately." }
+  ],
+  "properties": ["2 Gun Handles + 1 Barrel", "100% Part Stats and Traits", "100% Durability", "0 Initial Modifier Slots", "Zero Recoil While Mounted", "Independent Leg Materials", "Tinkers Guns Integration"]
+}

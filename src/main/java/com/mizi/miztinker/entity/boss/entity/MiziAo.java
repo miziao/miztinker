@@ -29,7 +29,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -383,18 +382,6 @@ public class MiziAo extends BossEntity implements GeoEntity {
             return MiztinkerSounds.SIGMA.get(); // 20% 概率
         }
         return MiztinkerSounds.UMIYURI_KAITEITAN.get(); // 80% 概率
-    }
-
-    @Override
-    public void die(@NotNull DamageSource source) {
-        super.die(source); // 保留原有死亡逻辑
-
-        if (!this.level().isClientSide) {
-            // 创建掉落物：miztinker:dx
-            ItemStack dxStack = new ItemStack(com.mizi.miztinker.modifier.register.MiztinkerItems.DX.get());
-            // spawnAtLocation 会在实体当前位置生成物品实体
-            this.spawnAtLocation(dxStack, 0.0F);
-        }
     }
 
     private void spawnLingeringCloudAttack() {

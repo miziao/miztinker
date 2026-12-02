@@ -1,9 +1,32 @@
 {
   "type": "tconstruct:material",
   "ingredient": {
-  "item":"miztinker:mega_big_iron_ingot"
+    "item": "miztinker:mega_big_iron_ingot"
   },
   "value": 1,
   "needed": 1,
-  "material": "miztinker:mega_big_iron"
+  "material": "miztinker:mega_big_iron",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/iron"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "miztinker:chainmail"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/diamond"
+      }
+    }
+  ]
 }

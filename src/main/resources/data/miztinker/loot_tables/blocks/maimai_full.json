@@ -6,6 +6,11 @@
       "rolls": 1.0,
       "conditions": [
         {
+          "condition": "minecraft:block_state_property",
+          "block": "miztinker:maimai_full",
+          "properties": { "part": "0" }
+        },
+        {
           "condition": "minecraft:survives_explosion"
         }
       ],

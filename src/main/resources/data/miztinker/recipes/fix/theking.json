@@ -1,9 +1,19 @@
 {
   "type": "tconstruct:material",
   "ingredient": {
-  "item":"craziness_awakened:king_scales"
+    "item": "craziness_awakened:king_scales"
   },
   "value": 1,
   "needed": 1,
-  "material": "miztinker:theking"
+  "material": "miztinker:theking",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "craziness_awakened"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "craziness_awakened:king_scales"
+    }
+  ]
 }

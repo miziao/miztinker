@@ -1,0 +1,17 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    def compileMaterials = project.tasks.register('compileGunMountMaterials', JavaCompile) {
+        dependsOn project.tasks.named('compileJava')
+        source project.file('tcon_gun/GunMountMaterialAssets.java')
+        classpath = project.sourceSets.main.compileClasspath
+        destinationDirectory = project.layout.buildDirectory.dir('tmp/tcon_gun/material-classes')
+        options.encoding = 'UTF-8'
+        javaCompiler = project.javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(17) }
+    }
+    project.tasks.register('gunMountMaterialAssets', JavaExec) {
+        dependsOn compileMaterials
+        classpath = project.files(compileMaterials.map { it.destinationDirectory }) + project.sourceSets.main.runtimeClasspath
+        mainClass = 'GunMountMaterialAssets'
+        javaLauncher = project.javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+    }
+}

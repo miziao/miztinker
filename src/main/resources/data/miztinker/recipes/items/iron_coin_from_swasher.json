@@ -1,7 +1,15 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:swasher"
+    }
+  ],
   "ingredients": [
-    { "item": "tconstruct:swasher" }
+    {
+      "item": "tconstruct:swasher"
+    }
   ],
   "result": {
     "item": "miztinker:iron_coin"

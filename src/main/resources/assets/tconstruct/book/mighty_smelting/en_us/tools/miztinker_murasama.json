@@ -1,0 +1,16 @@
+{
+  "tool": "miztinker:murasama",
+  "text": [
+    {
+      "text": "$(item.miztinker.murasama.description)$"
+    }
+  ],
+  "properties": [
+    "160% 攻击力系数",
+    "120% 攻击速度系数",
+    "100% 耐久系数",
+    "2 能力槽",
+    "3 升级槽",
+    "横扫攻击"
+  ]
+}

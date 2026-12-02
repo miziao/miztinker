@@ -1,89 +1,55 @@
 package com.mizi.miztinker.client;
 
 import com.mizi.miztinker.modifier.modifiers.EquivalentArmor;
+import com.mizi.miztinker.client.hud.HudLayout.Anchor;
+import com.mizi.miztinker.client.hud.HudPanel;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderGuiEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
-@Mod.EventBusSubscriber(value = Dist.CLIENT, modid = "miztinker")
-public class ShieldGuiHandler {
-    @SubscribeEvent
-    public static void onRenderGui(RenderGuiEvent.Post event) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui) return;
+public final class ShieldGuiHandler {
+    public static final HudPanel<State> PANEL = HudPanel.builder(136, 52, ShieldGuiHandler::state)
+            .anchor(Anchor.BOTTOM_RIGHT).margin(12, 52)
+            .screenBands(2, State::warningColor)
+            .rect(2, 0, 134, 52, 0xFF000000)
+            .rect(3, 1, 132, 50, 0xFF333333)
+            .rect(4, 2, 130, 48, 0xDD111111)
+            .rect(0, 2, 3, 48, 0xFF000000)
+            .rect(1, 3, 1, 46, State::accent)
+            .text(9, 7, 120, state -> Component.translatable("gui.miztinker.emc_shield.title").withStyle(ChatFormatting.RED), 0xFFFFFF, true)
+            .text(12, 19, 114, State::status, state -> state.cooldown > 0 ? 0xFF5555 : 0x00FFFF, false)
+            .rect(11, 31, 112, 7, 0xFF000000)
+            .bar(12, 32, 110, 5, state -> state.maximum > 0 ? state.current / state.maximum : 0,
+                    0xFF222222, State::accent, State::glowColor)
+            .text(12, 40, 114, state -> Component.translatable("gui.miztinker.emc_shield.value",
+                    (int) Math.ceil(state.current), (int) state.maximum).withStyle(ChatFormatting.GRAY), 0xCCCCCC, false)
+            .build();
 
+    private ShieldGuiHandler() {}
+
+    private static State state(Minecraft mc) {
         int totalLevel = EquivalentArmor.getTotalLevel(mc.player);
-        if (totalLevel <= 0) return;
-
+        if (totalLevel <= 0) return null;
         float maxShield = totalLevel * 2000.0f;
         CompoundTag data = mc.player.getPersistentData().getCompound(EquivalentArmor.SHIELD_NBT);
         float currentShield = data.contains(EquivalentArmor.SHIELD_VAL) ? data.getFloat(EquivalentArmor.SHIELD_VAL) : maxShield;
         currentShield = Mth.clamp(currentShield, 0.0f, maxShield);
         int cooldown = Math.max(data.getInt(EquivalentArmor.SHIELD_COOLDOWN), 0);
 
-        GuiGraphics graphics = event.getGuiGraphics();
-        int screenWidth = mc.getWindow().getGuiScaledWidth();
-        int screenHeight = mc.getWindow().getGuiScaledHeight();
+        return new State(currentShield, maxShield, cooldown, mc.level.getGameTime());
+    }
 
-        if (cooldown > 0) {
-            float pulse = 0.0f;
-            if (mc.level != null) {
-                pulse = (float)Math.abs(Math.sin(mc.level.getGameTime() * 0.2));
-            }
-            int alpha = (int)(25 + (pulse * 40));
-            int pulseColor = (alpha << 24) | 0x660000;
-            graphics.fill(0, 0, screenWidth, 2, pulseColor);
-            graphics.fill(0, screenHeight - 2, screenWidth, screenHeight, pulseColor);
+    private record State(float current, float maximum, int cooldown, long time) {
+        int accent() { return cooldown > 0 ? 0xFF990000 : 0xFF00E6E6; }
+        int glowColor() { return ((int) (80 + 40 * Math.sin(time * 0.1)) << 24) | 0xFFFFFF; }
+        int warningColor() {
+            return cooldown > 0 ? ((int) (25 + Math.abs(Math.sin(time * 0.2)) * 40) << 24) | 0x660000 : 0;
         }
-
-        int x = (screenWidth / 2) + 130;
-        int y = screenHeight - 55;
-        int width = 130;
-        int height = 48;
-
-        graphics.fill(x - 2, y - 2, x + width + 2, y + height + 2, 0xFF000000);
-        graphics.fill(x - 1, y - 1, x + width + 1, y + height + 1, 0xFF333333);
-        graphics.fill(x, y, x + width, y + height, 0xDD111111);
-
-        int accentColor = cooldown > 0 ? 0xFF990000 : 0xFF00E6E6;
-        graphics.fill(x - 4, y, x - 1, y + height, 0xFF000000);
-        graphics.fill(x - 3, y + 1, x - 2, y + height - 1, accentColor);
-
-        graphics.drawString(mc.font, "\u00A7c" + Component.translatable("gui.miztinker.emc_shield.title").getString(), x + 5, y + 5, 0xFFFFFF);
-
-        String statusKey = cooldown > 0 ? "gui.miztinker.emc_shield.recharging" : "gui.miztinker.emc_shield.stable";
-        int statusColor = cooldown > 0 ? 0xFF5555 : 0x00FFFF;
-        graphics.drawString(mc.font, "\u00A7l> \u00A7r" + Component.translatable(statusKey).getString(), x + 8, y + 17, statusColor, false);
-
-        int barX = x + 8;
-        int barY = y + 30;
-        int barW = width - 20;
-        int barH = 5;
-
-        graphics.fill(barX - 1, barY - 1, barX + barW + 1, barY + barH + 1, 0xFF000000);
-        graphics.fill(barX, barY, barX + barW, barY + barH, 0xFF222222);
-
-        float pct = maxShield > 0 ? Mth.clamp(currentShield / maxShield, 0.0f, 1.0f) : 0.0f;
-        int currentBarW = (int)(barW * pct);
-        if (currentBarW > 0) {
-            graphics.fill(barX, barY, barX + currentBarW, barY + barH, accentColor);
-            int glowAlpha = 0;
-            if (mc.level != null) {
-                glowAlpha = (int)(80 + 40 * Math.sin(mc.level.getGameTime() * 0.1));
-            }
-            graphics.fill(barX, barY, barX + currentBarW, barY + 1, (glowAlpha << 24) | 0xFFFFFF);
+        Component status() {
+            return Component.literal("\u00A7l> \u00A7r").append(Component.translatable(cooldown > 0
+                    ? "gui.miztinker.emc_shield.recharging" : "gui.miztinker.emc_shield.stable"));
         }
-
-        String formattedValue = Component.translatable("gui.miztinker.emc_shield.value",
-                (int)Math.ceil(currentShield),
-                (int)maxShield).getString();
-
-        graphics.drawString(mc.font, "\u00A77" + formattedValue, barX, y + 38, 0xCCCCCC, false);
     }
 }

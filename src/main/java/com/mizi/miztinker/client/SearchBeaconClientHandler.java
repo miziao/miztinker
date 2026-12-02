@@ -1,6 +1,8 @@
 package com.mizi.miztinker.client;
 
 import com.mizi.miztinker.modifier.modifiers.SearchBeacon;
+import com.mizi.miztinker.client.hud.HudLayout.Anchor;
+import com.mizi.miztinker.client.hud.HudPanel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -9,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -41,6 +44,18 @@ public class SearchBeaconClientHandler {
 
 
     private static final ModifierId SEARCH_BEACON_ID = new ModifierId("miztinker", "search_beacon");
+
+    public static final HudPanel<HudState> PANEL = HudPanel.builder(135, 50, SearchBeaconClientHandler::hudState)
+            .anchor(Anchor.TOP_LEFT).margin(7, 7)
+            .rect(0, 0, 135, 50, 0x88000000)
+            .rect(0, 0, 1, 50, 0xFF00E6E6)
+            .text(5, 5, 125, state -> Component.translatable("gui.miztinker.search_system.title"), 0xFFFFFF, true)
+            .text(5, 17, 125, state -> Component.translatable("gui.miztinker.search_system.target", state.blockName), 0xCCCCCC, true)
+            .text(5, 27, 125, state -> Component.translatable("gui.miztinker.search_system.range", state.radius), 0xCCCCCC, true)
+            .text(5, 37, 125, state -> Component.translatable("gui.miztinker.search_system.count", state.count), 0xCCCCCC, true)
+            .build();
+
+    private record HudState(Component blockName, int radius, int count) {}
 
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {
@@ -244,42 +259,16 @@ public class SearchBeaconClientHandler {
         return null;
     }
 
-    @SubscribeEvent
-    public static void onRenderGui(net.minecraftforge.client.event.RenderGuiEvent.Post event) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.level == null || mc.options.hideGui) return;
-
+    private static HudState hudState(Minecraft mc) {
         ToolStack tool = getHeldSearchTool(mc.player);
-        if (tool == null) return;
+        if (tool == null) return null;
 
         CompoundTag data = tool.getPersistentData().getCompound(SearchBeacon.DATA_KEY);
-        if (!data.getBoolean("is_active")) return;
-
-        net.minecraft.client.gui.GuiGraphics graphics = event.getGuiGraphics();
+        if (!data.getBoolean("is_active")) return null;
 
         int expandedLevel = tool.getModifierLevel(TinkerModifiers.expanded.getId());
         int radius = (expandedLevel + 1) * 16;
         BlockState targetState = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), data.getCompound("target_block"));
-        String blockName = targetState.getBlock().getName().getString();
-        int foundCount = FOUND_POSITIONS.size();
-
-        int x = 12;
-        int y = 12;
-        int width = 130;
-        int height = 45;
-        int padding = 5;
-
-        graphics.fill(x - padding, y - padding, x + width, y + height, 0x88000000);
-
-        graphics.fill(x - padding, y - padding, x - padding + 1, y + height, 0xFF00E6E6);
-
-        graphics.drawString(mc.font, net.minecraft.network.chat.Component.translatable("gui.miztinker.search_system.title"), x, y, 0xFFFFFF);
-
-
-        graphics.drawString(mc.font, net.minecraft.network.chat.Component.translatable("gui.miztinker.search_system.target", blockName), x, y + 12, 0xCCCCCC);
-
-        graphics.drawString(mc.font, net.minecraft.network.chat.Component.translatable("gui.miztinker.search_system.range", radius), x, y + 22, 0xCCCCCC);
-
-        graphics.drawString(mc.font, net.minecraft.network.chat.Component.translatable("gui.miztinker.search_system.count", foundCount), x, y + 32, 0xCCCCCC);
+        return new HudState(targetState.getBlock().getName(), radius, FOUND_POSITIONS.size());
     }
 }

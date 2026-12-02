@@ -1,6 +1,19 @@
 {
-    "craftable": true,
-    "tier": 12,
-    "sortOrder": 1,
-    "hidden": false
+  "condition": {
+    "type": "forge:and",
+    "values": [
+      {
+        "type": "forge:mod_loaded",
+        "modid": "thelegendofthebraveii"
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "thelegendofthebraveii:skeleton_kings_bone"
+      }
+    ]
+  },
+  "craftable": true,
+  "tier": 12,
+  "sortOrder": 1,
+  "hidden": false
 }

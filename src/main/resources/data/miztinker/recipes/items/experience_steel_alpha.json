@@ -1,15 +1,49 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/steel"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/lapis"
+      }
+    }
+  ],
   "ingredients": [
-    { "tag": "forge:ingots/steel" },
-    { "tag": "forge:ingots/steel" },
-    { "tag": "forge:gems/lapis" },
-    { "tag": "forge:gems/lapis" },
-    { "tag": "forge:gems/lapis" },
-    { "tag": "forge:gems/lapis" },
-    { "tag": "forge:gems/lapis" },
-    { "tag": "forge:gems/lapis" },
-    { "item": "minecraft:enchanted_book" }
+    {
+      "tag": "forge:ingots/steel"
+    },
+    {
+      "tag": "forge:ingots/steel"
+    },
+    {
+      "tag": "forge:gems/lapis"
+    },
+    {
+      "tag": "forge:gems/lapis"
+    },
+    {
+      "tag": "forge:gems/lapis"
+    },
+    {
+      "tag": "forge:gems/lapis"
+    },
+    {
+      "tag": "forge:gems/lapis"
+    },
+    {
+      "tag": "forge:gems/lapis"
+    },
+    {
+      "item": "minecraft:enchanted_book"
+    }
   ],
   "result": {
     "item": "miztinker:experience_steel_alpha",

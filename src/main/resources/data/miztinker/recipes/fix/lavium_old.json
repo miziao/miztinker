@@ -1,9 +1,46 @@
 {
-    "type": "tconstruct:material",
-    "ingredient": {
-    "item":"miztinker:lavium_ingot_old"
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "miztinker:lavium_ingot_old"
+  },
+  "value": 1,
+  "needed": 1,
+  "material": "miztinker:lavium_old",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "miztinker:template"
+      }
     },
-    "value": 1,
-    "needed": 1,
-    "material": "miztinker:lavium_old"
-  }
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "miztinker:chainmail"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/emerald"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/iron"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/diamond"
+      }
+    }
+  ]
+}

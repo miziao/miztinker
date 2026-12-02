@@ -18,7 +18,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Predicate;
 
 public class SmelteryComponentHelper {
-
+    public static final int MAX_PRODUCTION_MULTIPLIER = Integer.MAX_VALUE;
 
     public static int getReinforcedBrickCount(BlockEntity controller) {
         if (controller == null || controller.getLevel() == null) return 0;
@@ -38,34 +38,40 @@ public class SmelteryComponentHelper {
         return count.get();
     }
 
-    public static float getProductionMultiplier(BlockEntity controller) {
-        float baseMultiplier = Config.COMMON.repairKitAmount.get().floatValue();
+    public static double getProductionMultiplier(BlockEntity controller) {
+        double baseMultiplier = Config.COMMON.repairKitAmount.get().doubleValue();
         if (controller == null || controller.getLevel() == null) return baseMultiplier;
 
         Level level = controller.getLevel();
         StructureData structure = getStructure(controller);
         if (structure == null) return baseMultiplier;
 
-        AtomicBoolean hasBase = new AtomicBoolean(false);
-        AtomicBoolean hasPro1 = new AtomicBoolean(false);
+        AtomicInteger countBase = new AtomicInteger(0);
+        AtomicInteger countPro1 = new AtomicInteger(0);
         AtomicInteger countPro2 = new AtomicInteger(0);
 
         structure.forEachContained(mutablePos -> {
             BlockState state = level.getBlockState(mutablePos);
             if (state.hasProperty(SearedBlock.IN_STRUCTURE) && state.getValue(SearedBlock.IN_STRUCTURE)) {
                 Block block = state.getBlock();
-                if (block == MiztinkerBlocks.SMELTERY_INCREASE_PRODUCTION.get()) hasBase.set(true);
-                else if (block == MiztinkerBlocks.SMELTERY_INCREASE_PRODUCTION_PRO1.get()) hasPro1.set(true);
+                if (block == MiztinkerBlocks.SMELTERY_INCREASE_PRODUCTION.get()) countBase.incrementAndGet();
+                else if (block == MiztinkerBlocks.SMELTERY_INCREASE_PRODUCTION_PRO1.get()) countPro1.incrementAndGet();
                 else if (block == MiztinkerBlocks.SMELTERY_INCREASE_PRODUCTION_PRO2.get()) countPro2.incrementAndGet();
             }
         });
 
-        float currentMultiplier = baseMultiplier;
-        if (hasBase.get()) currentMultiplier *= 2.0f;
-        if (hasPro1.get()) currentMultiplier *= 4.0f;
+        return calculateProductionMultiplier(baseMultiplier, countBase.get(), countPro1.get(), countPro2.get());
+    }
 
-        float finalValue = currentMultiplier + (countPro2.get() * 8.0f);
-        return Math.min(finalValue, 512.0f);
+    static double calculateProductionMultiplier(double baseMultiplier, int countBase, int countPro1, int countPro2) {
+        return Math.min(baseMultiplier + countBase * 2.0 + countPro1 * 4.0 + countPro2 * 8.0,
+                MAX_PRODUCTION_MULTIPLIER);
+    }
+
+    public static int scaleProductionAmount(int originalAmount, double configBase, double totalMultiplier) {
+        double safeConfigBase = Math.max(configBase, 0.001);
+        int baseAmount = (int) (originalAmount / safeConfigBase);
+        return (int) Math.min(baseAmount * totalMultiplier, Integer.MAX_VALUE);
     }
 
     public static boolean isSeparatorActive(BlockEntity controller) {

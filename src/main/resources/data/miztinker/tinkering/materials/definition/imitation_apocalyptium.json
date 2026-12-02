@@ -1,4 +1,11 @@
 {
+  "condition": {
+    "type": "forge:not",
+    "value": {
+      "type": "forge:tag_empty",
+      "tag": "forge:ingots/gold"
+    }
+  },
   "craftable": true,
   "tier": 66,
   "sortOrder": 0,

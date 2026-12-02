@@ -1,9 +1,18 @@
 {
   "type": "tconstruct:material",
   "ingredient": {
-  "item":"miztinker:salt_ingot"
+    "item": "miztinker:salt_ingot"
   },
   "value": 1,
   "needed": 1,
-  "material": "miztinker:salt"
+  "material": "miztinker:salt",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:storage_blocks/salt"
+      }
+    }
+  ]
 }

@@ -1,0 +1,24 @@
+{
+  "loader": "tconstruct:tool",
+  "parent": "forge:item/default-tool",
+  "gui_light": "front",
+  "textures": {
+    "left_leg": "miztinker:tcon_gun/tinker_gun_mount/left_leg",
+    "right_leg": "miztinker:tcon_gun/tinker_gun_mount/right_leg",
+    "top": "miztinker:tcon_gun/tinker_gun_mount/top"
+  },
+  "parts": [
+    {
+      "name": "left_leg",
+      "index": 0
+    },
+    {
+      "name": "right_leg",
+      "index": 1
+    },
+    {
+      "name": "top",
+      "index": 2
+    }
+  ]
+}

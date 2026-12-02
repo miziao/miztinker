@@ -1,6 +1,40 @@
 {
-    "craftable": true,
-    "tier": 5,
-    "sortOrder": 1,
-    "hidden": false
+  "condition": {
+    "type": "forge:and",
+    "values": [
+      {
+        "type": "forge:mod_loaded",
+        "modid": "abominations_infection"
+      },
+      {
+        "type": "forge:or",
+        "values": [
+          {
+            "type": "forge:item_exists",
+            "item": "abominations_infection:great_eater_caparacee_armor_helmet"
+          },
+          {
+            "type": "forge:item_exists",
+            "item": "abominations_infection:great_eater_caparacee_armor_chestplate"
+          },
+          {
+            "type": "forge:item_exists",
+            "item": "abominations_infection:great_eater_caparacee_armor_leggings"
+          },
+          {
+            "type": "forge:item_exists",
+            "item": "abominations_infection:great_eater_caparacee_armor_boots"
+          },
+          {
+            "type": "forge:item_exists",
+            "item": "abominations_infection:parasite_slayer"
+          }
+        ]
+      }
+    ]
+  },
+  "craftable": true,
+  "tier": 5,
+  "sortOrder": 1,
+  "hidden": false
 }

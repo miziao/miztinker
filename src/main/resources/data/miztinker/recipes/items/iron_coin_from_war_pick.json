@@ -1,7 +1,15 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:war_pick"
+    }
+  ],
   "ingredients": [
-    { "item": "tconstruct:war_pick" }
+    {
+      "item": "tconstruct:war_pick"
+    }
   ],
   "result": {
     "item": "miztinker:iron_coin"

@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "miztinker:lollipop"
+    "miztinker:lollipop",
+    "miztinker:old_sword",
+    "miztinker:tinker_watch",
+    "miztinker:broom",
+    {
+      "id": "miztinker:tinker_gun_mount",
+      "required": false
+    }
   ]
 }

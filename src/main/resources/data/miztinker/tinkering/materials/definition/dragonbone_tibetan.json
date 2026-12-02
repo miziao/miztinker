@@ -1,6 +1,23 @@
 {
-    "craftable": true,
-    "tier": 6,
-    "sortOrder": 1,
-    "hidden": false
+  "condition": {
+    "type": "forge:and",
+    "values": [
+      {
+        "type": "forge:mod_loaded",
+        "modid": "iceandfire"
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "iceandfire:dragonbone"
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "iceandfire:weezer_blue_album"
+      }
+    ]
+  },
+  "craftable": true,
+  "tier": 6,
+  "sortOrder": 1,
+  "hidden": false
 }

@@ -1,9 +1,26 @@
 {
   "type": "tconstruct:material",
   "ingredient": {
-  "item":"miztinker:parasitic_iron_item"
+    "item": "miztinker:parasitic_iron_item"
   },
   "value": 1,
   "needed": 1,
-  "material": "miztinker:parasitic_iron"
+  "material": "miztinker:parasitic_iron",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "abominations_infection"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "abominations_infection:parasitic_worm_body"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/iron"
+      }
+    }
+  ]
 }

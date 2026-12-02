@@ -1,4 +1,28 @@
 {
+  "condition": {
+    "type": "forge:and",
+    "values": [
+      {
+        "type": "forge:mod_loaded",
+        "modid": "luckytntmod"
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "luckytntmod:flower_forest_tnt"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "type": "forge:tag_empty",
+          "tag": "forge:ingots/netherite"
+        }
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "luckytntmod:nether_grove_tnt"
+      }
+    ]
+  },
   "craftable": true,
   "tier": 4,
   "sortOrder": 0,

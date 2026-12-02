@@ -1,6 +1,13 @@
 {
-    "craftable": true,
-    "tier": 4,
-    "sortOrder": 1,
-    "hidden": false
+  "condition": {
+    "type": "forge:not",
+    "value": {
+      "type": "forge:tag_empty",
+      "tag": "forge:ingots/iron"
+    }
+  },
+  "craftable": true,
+  "tier": 4,
+  "sortOrder": 1,
+  "hidden": false
 }

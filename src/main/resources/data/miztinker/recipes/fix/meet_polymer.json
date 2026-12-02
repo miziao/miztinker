@@ -1,9 +1,23 @@
 {
   "type": "tconstruct:material",
   "ingredient": {
-  "item":"miztinker:meet_polymer_item"
+    "item": "miztinker:meet_polymer_item"
   },
   "value": 1,
   "needed": 1,
-  "material": "miztinker:meet_polymer"
+  "material": "miztinker:meet_polymer",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "abominations_infection"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "abominations_infection:putrid_meat"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "abominations_infection:infected_putrid_flesh"
+    }
+  ]
 }

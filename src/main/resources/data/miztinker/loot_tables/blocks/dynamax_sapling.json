@@ -12,7 +12,20 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "miztinker:dynamax_sapling"
+          "name": "miztinker:dynamax_sapling",
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "source": "SaplingType",
+                  "target": "SaplingType",
+                  "op": "replace"
+                }
+              ]
+            }
+          ]
         }
       ]
     }

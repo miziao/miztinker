@@ -7,6 +7,13 @@ import net.minecraft.resources.ResourceLocation;
 
 public class MiztinkerHooks {
 
+    public static final ModuleHook<FlightModifierHook> FLIGHT = ModifierHooks.register(
+            ResourceLocation.fromNamespaceAndPath("miztinker", "flight"),
+            FlightModifierHook.class,
+            FlightModifierHook.AllMerger::new,
+            FlightModifierHook.NONE
+    );
+
     public static final ModuleHook<EmbossmentModifierHook> EMBOSSMENT = new ModuleHook<>(
             ResourceLocation.fromNamespaceAndPath("miztinker", "embossment"),
             EmbossmentModifierHook.class,

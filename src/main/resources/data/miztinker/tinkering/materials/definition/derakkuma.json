@@ -1,4 +1,35 @@
 {
+  "condition": {
+    "type": "forge:and",
+    "values": [
+      {
+        "type": "forge:not",
+        "value": {
+          "type": "forge:tag_empty",
+          "tag": "forge:ingots"
+        }
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "type": "forge:tag_empty",
+          "tag": "forge:ingots/steel"
+        }
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "tconstruct:steel_block"
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "tconstruct:clear_glass_pane"
+      },
+      {
+        "type": "forge:item_exists",
+        "item": "tconstruct:clear_glass"
+      }
+    ]
+  },
   "craftable": true,
   "tier": 101,
   "sortOrder": 10,

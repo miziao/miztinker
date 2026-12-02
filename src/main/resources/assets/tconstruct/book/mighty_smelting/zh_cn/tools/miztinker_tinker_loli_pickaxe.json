@@ -1,0 +1,16 @@
+{
+  "tool": "miztinker:tinker_loli_pickaxe",
+  "text": [
+    {
+      "text": "$(item.miztinker.tinker_loli_pickaxe.description)$"
+    }
+  ],
+  "properties": [
+    "+3.5 攻击力",
+    "2 攻击速度",
+    "300% 挖掘速度系数",
+    "2 能力槽",
+    "3 升级槽",
+    "自带 $(modifier.miztinker.infinitum)$"
+  ]
+}

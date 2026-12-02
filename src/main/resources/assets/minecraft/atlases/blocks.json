@@ -1,0 +1,5 @@
+{
+  "sources": [
+    { "type": "directory", "source": "tcon_gun", "prefix": "tcon_gun/" }
+  ]
+}

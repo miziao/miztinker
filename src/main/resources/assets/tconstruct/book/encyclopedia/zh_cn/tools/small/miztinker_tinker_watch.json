@@ -1,0 +1,11 @@
+{
+  "tool": "miztinker:tinker_watch",
+  "text": [ { "text": "$(item.miztinker.tinker_watch.description)$" } ],
+  "properties": [
+    "200% 攻击力系数",
+    "1.5 攻击速度",
+    "200% 耐久系数",
+    "1 能力槽",
+    "3 升级槽"
+  ]
+}

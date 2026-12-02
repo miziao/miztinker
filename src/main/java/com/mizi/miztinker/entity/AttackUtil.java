@@ -143,11 +143,19 @@ public class AttackUtil {
     }
 
     public static boolean attackEntity(IToolStackView tool, LivingEntity attackerLiving, InteractionHand hand, Entity targetEntity, DoubleSupplier cooldownFunction, boolean isExtraAttack, EquipmentSlot sourceSlot, float SetDamage, float DamageMultiplier, boolean SetCritical, boolean notDamageTool, boolean removeInvTime, boolean removeknockback) {
+        return attackEntity(tool, attackerLiving, hand, targetEntity, cooldownFunction, isExtraAttack, sourceSlot, SetDamage, DamageMultiplier, SetCritical, notDamageTool, removeInvTime, removeknockback, isExtraAttack);
+    }
+
+    public static boolean attackEntity(IToolStackView tool, LivingEntity attackerLiving, InteractionHand hand, Entity targetEntity, DoubleSupplier cooldownFunction, boolean isExtraAttack, EquipmentSlot sourceSlot, float SetDamage, float DamageMultiplier, boolean SetCritical, boolean notDamageTool, boolean removeInvTime, boolean removeknockback, boolean markExtraAttack) {
+        return attackEntity(tool, attackerLiving, null, hand, targetEntity, cooldownFunction, isExtraAttack, sourceSlot, SetDamage, DamageMultiplier, SetCritical, notDamageTool, removeInvTime, removeknockback, markExtraAttack);
+    }
+
+    public static boolean attackEntity(IToolStackView tool, LivingEntity attackerLiving, @Nullable Player attackerPlayerOverride, InteractionHand hand, Entity targetEntity, DoubleSupplier cooldownFunction, boolean isExtraAttack, EquipmentSlot sourceSlot, float SetDamage, float DamageMultiplier, boolean SetCritical, boolean notDamageTool, boolean removeInvTime, boolean removeknockback, boolean markExtraAttack) {
         if (!tool.isBroken() && tool.hasTag(TinkerTags.Items.MELEE)) {
             if (!attackerLiving.level().isClientSide && targetEntity.isAttackable() && !targetEntity.skipAttackInteraction(attackerLiving)) {
                 LivingEntity targetLiving = ToolAttackUtil.getLivingEntity(targetEntity);
-                Player attackerPlayer = null;
-                if (attackerLiving instanceof Player) {
+                Player attackerPlayer = attackerPlayerOverride;
+                if (attackerPlayer == null && attackerLiving instanceof Player) {
                     attackerPlayer = (Player)attackerLiving;
                 }
 
@@ -163,7 +171,7 @@ public class AttackUtil {
                         .baseDamage(damage)
                         .cooldown(cooldown);
 
-                if (isExtraAttack) {
+                if (markExtraAttack) {
                     builder.extraAttack();
                 }
 

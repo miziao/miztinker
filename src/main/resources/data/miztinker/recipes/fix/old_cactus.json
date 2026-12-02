@@ -1,9 +1,39 @@
 {
   "type": "tconstruct:material",
   "ingredient": {
-  "item":"miztinker:old_cactus"
+    "item": "miztinker:old_cactus"
   },
   "value": 1,
   "needed": 1,
-  "material": "miztinker:old_cactus"
+  "material": "miztinker:old_cactus",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "miztinker:template"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "miztinker:chainmail"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/iron"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gems/diamond"
+      }
+    }
+  ]
 }

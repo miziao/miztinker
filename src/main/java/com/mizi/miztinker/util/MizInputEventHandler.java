@@ -1,5 +1,6 @@
 package com.mizi.miztinker.util;
 
+import com.mizi.miztinker.item.tool.moms_knife;
 import com.mizi.miztinker.modifier.hook.LeftClickModifierHook;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -11,6 +12,10 @@ public class MizInputEventHandler {
 
     @SubscribeEvent
     public static void onLeftClickEmpty(PlayerInteractEvent.LeftClickEmpty event) {
+        if (event.getItemStack().getItem() instanceof moms_knife && event.isCancelable()) {
+            event.setCanceled(true);
+            return;
+        }
         LeftClickModifierHook.handleLeftClick(event.getItemStack(), event.getEntity(), EquipmentSlot.MAINHAND);
     }
 

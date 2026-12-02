@@ -1,0 +1,31 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "item": "miztinker:resonant_dream_membrane",
+      "amount_needed": 4
+    },
+    {
+      "item": "minecraft:clock"
+    },
+    {
+      "item": "miztinker:resonant_dream_membrane",
+      "amount_needed": 4
+    },
+    {
+      "item": "miztinker:soul_essence"
+    },
+    {
+      "item": "miztinker:meteorite_core"
+    }
+  ],
+  "level": 1,
+  "result": "miztinker:ghostfreak",
+  "slots": {
+    "souls": 1
+  },
+  "tools": {
+    "item": "miztinker:tinker_watch"
+  }
+}

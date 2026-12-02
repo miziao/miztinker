@@ -4,6 +4,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.TooltipFlag;
@@ -20,13 +21,13 @@ import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
+import slimeknights.tconstruct.library.tools.stat.ToolStats;
 
 import java.util.List;
-import java.util.Objects;
 
 import static com.mizi.miztinker.modifier.modifiers.base.LivingEntityUtil.isFromDummmmmmyMod;
+import static com.mizi.miztinker.modifier.modifiers.base.LivingEntityUtil.modifierSeverance;
 import static com.mizi.miztinker.modifier.modifiers.base.LivingEntityUtil.reflectionPenetratingDamage;
-import static net.minecraft.world.entity.ai.attributes.Attributes.ARMOR;
 
 @SuppressWarnings({"deprecation", "removal"})
 public class ColorModifier extends NoLevelsModifier implements MeleeHitModifierHook, TooltipModifierHook {
@@ -53,23 +54,38 @@ public class ColorModifier extends NoLevelsModifier implements MeleeHitModifierH
         if (!holder.level.isClientSide) {
             ModDataNBT data = tool.getPersistentData();
 
-            int greenValue = data.getInt(ENTITY_COLOR_GREEN);
-            if (greenValue > 0) {
-                holder.heal(greenValue / 255f);
+            int greenValue = Mth.clamp(data.getInt(ENTITY_COLOR_GREEN), 0, 255);
+            if (greenValue > 0 && damageDealt > 0 && Float.isFinite(damageDealt) && holder.isAlive()) {
+                float healing = (float) Math.min(Float.MAX_VALUE, (double) damageDealt * greenValue * 0.1);
+                healWithOverflow(holder, healing);
             }
 
-            int blueValue = data.getInt(ENTITY_COLOR_BLUE);
-            if (target.getAttribute(ARMOR) != null && blueValue > 0) {
-                float currentArmor = (float) target.getAttributeValue(ARMOR);
-                Objects.requireNonNull(target.getAttribute(ARMOR)).setBaseValue(Math.max(0, currentArmor - (blueValue / 100f)));
+            int blueValue = Mth.clamp(data.getInt(ENTITY_COLOR_BLUE), 0, 255);
+            if (blueValue > 0 && target.getHealth() > 0) {
+                reflectionPenetratingDamage(target, holder, target.getMaxHealth() * (blueValue * 0.001f));
             }
 
-            if (!isFromDummmmmmyMod(target)) {
-                int redValue = data.getInt(ENTITY_COLOR_RED);
+            Player player = context.getPlayerAttacker();
+            if (player != null && !isFromDummmmmmyMod(target)) {
+                int redValue = Mth.clamp(data.getInt(ENTITY_COLOR_RED), 0, 255);
                 if (redValue > 0) {
-                    reflectionPenetratingDamage(target, holder, redValue / 50f);
+                    float toolDamage = tool.getStats().get(ToolStats.ATTACK_DAMAGE);
+                    modifierSeverance(target, player, toolDamage, redValue * 0.01f, 0f);
                 }
             }
+        }
+    }
+
+    private static void healWithOverflow(LivingEntity holder, float healing) {
+        float missingHealth = Math.max(0f, holder.getMaxHealth() - holder.getHealth());
+        float normalHealing = Math.min(healing, missingHealth);
+        if (normalHealing > 0f) {
+            holder.heal(normalHealing);
+        }
+        float overflow = healing - normalHealing;
+        if (overflow > 0f) {
+            holder.setAbsorptionAmount((float) Math.min(Float.MAX_VALUE,
+                    (double) holder.getAbsorptionAmount() + overflow));
         }
     }
 
@@ -83,10 +99,6 @@ public class ColorModifier extends NoLevelsModifier implements MeleeHitModifierH
         long time = player != null ? player.level.getGameTime() : System.currentTimeMillis() / 50;
         float hue = (time % 120) / 120.0f;
         int rainbow = java.awt.Color.getHSBColor(hue, 0.7f, 0.9f).getRGB() & 0xFFFFFF;
-
-        if (!tooltip.isEmpty()) {
-            tooltip.set(0, tooltip.get(0).copy().withStyle(s -> s.withColor(rainbow)));
-        }
 
         if (tooltipKey == TooltipKey.SHIFT) {
             MutableComponent rComp = Component.literal(String.valueOf(red)).withStyle(s -> s.withColor(0xFF5555));

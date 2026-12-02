@@ -1,5 +1,19 @@
 {
   "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:blazing_blood_bucket"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:seared_glass_pane"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "tconstruct:seared_brick"
+    }
+  ],
   "category": "misc",
   "pattern": [
     "ede",
@@ -7,11 +21,24 @@
     "cbc"
   ],
   "key": {
-    "a": { "item": "tconstruct:blazing_blood_bucket" },
-    "b": { "item": "tconstruct:seared_glass_pane" },
-    "c": { "item": "tconstruct:seared_brick" },
-    "d": { "item": "minecraft:chain" },
-    "e": { "item": "minecraft:clock" }
+    "a": {
+      "item": "tconstruct:blazing_blood_bucket"
+    },
+    "b": {
+      "item": "tconstruct:seared_glass_pane"
+    },
+    "c": {
+      "item": "tconstruct:seared_brick"
+    },
+    "d": {
+      "item": "minecraft:chain"
+    },
+    "e": {
+      "item": "minecraft:clock"
+    }
   },
-  "result": { "item": "miztinker:tinker_lantern", "count": 1 }
+  "result": {
+    "item": "miztinker:tinker_lantern",
+    "count": 1
+  }
 }
